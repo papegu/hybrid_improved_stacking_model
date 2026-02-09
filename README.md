@@ -187,4 +187,5 @@ streamlit run app_streamlit.py
 
 Pour toute question ou amélioration (ex: ajout d’Optuna, gestion multi‑GPU), ouvrez une issue ou demandez dans le chat. Bonne exploration !
 #   h y b r i d _ i m p r o v e d _ s t a c k i n g _ m o d e l  
+ #   h y b r i d _ i m p r o v e d _ s t a c k i n g _ m o d e l  
  
