@@ -1,0 +1,51 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: DeepTemporalEnsemble_Gueye_revised_C1C2C3C4C5_anonymus.aux
+Reallocating 'name_of_file' (item size: 1) to 6 items.
+The style file: tfnlm.bst
+Reallocating 'name_of_file' (item size: 1) to 25 items.
+Database file #1: text_francis2avrilfinale.bib
+Warning--entry type for "DES1995_2021" isn't style-file defined
+--line 10 of file text_francis2avrilfinale.bib
+You've used 30 entries,
+            2865 wiz_defined-function locations,
+            1276 strings with 16335 characters,
+and the built_in function-call counts, 34898 in all, are:
+= -- 4179
+> -- 366
+< -- 11
++ -- 182
+- -- 91
+* -- 2200
+:= -- 3101
+add.period$ -- 105
+call.type$ -- 30
+change.case$ -- 49
+chr.to.int$ -- 6
+cite$ -- 30
+duplicate$ -- 4340
+empty$ -- 2892
+format.name$ -- 116
+if$ -- 7710
+int.to.chr$ -- 0
+int.to.str$ -- 30
+missing$ -- 336
+newline$ -- 95
+num.names$ -- 30
+pop$ -- 2113
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 378
+stack$ -- 0
+substring$ -- 5243
+swap$ -- 734
+text.length$ -- 9
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 0
+while$ -- 209
+width$ -- 32
+write$ -- 280
+(There was 1 warning)

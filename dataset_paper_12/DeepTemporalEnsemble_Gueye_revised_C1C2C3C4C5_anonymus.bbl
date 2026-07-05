@@ -1,0 +1,156 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\normalfont{#1}}
+\providecommand{\urlprefix}{Available from: }
+
+\bibitem{FAO2021}
+{Food and Agriculture Organization of the United Nations}. The state of food
+  and agriculture 2021: Making agrifood systems more resilient to shocks and
+  stresses. Rome: FAO; 2021.
+
+\bibitem{Sall2020}
+Sall~M, Sow~F, Sarr~B. Characterization of agro-ecological zones and millet
+  farming systems in the groundnut basin of {Senegal}. African Journal of
+  Agricultural Research. 2020;\hspace{0pt}15(3):400--412.
+
+\bibitem{Lobell2010}
+Lobell~DB, Burke~MB. On the use of statistical models to predict crop yield
+  responses to climate change. Agricultural and Forest Meteorology.
+  2010;\hspace{0pt}150(11):1443--1452.
+
+\bibitem{Burke2021}
+Burke~M, Driscoll~A, Lobell~DB, et~al. Using satellite imagery to understand
+  and promote sustainable development. Science.
+  2021;\hspace{0pt}371(6535):eabe8628.
+
+\bibitem{Kamilaris2018}
+Kamilaris~A, Prenafeta-Bold\'{u}~FX. Deep learning in agriculture: {A} survey.
+  Computers and Electronics in Agriculture. 2018;\hspace{0pt}147:70--90.
+
+\bibitem{Cedric2022}
+Cedric~LS, Adoni~WYH, Aworka~R, et~al. Crops yield prediction based on machine
+  learning models: {Case} of {West African} countries. Smart Agricultural
+  Technology. 2022;\hspace{0pt}2:100049.
+
+\bibitem{Casino2019}
+Casino~F, Dasaklis~TK, Patsakis~C. A systematic literature review of
+  blockchain-based applications: {Current} status, classification and open
+  issues. Telematics and Informatics. 2019;\hspace{0pt}36:55--81.
+
+\bibitem{wu2023}
+Wu~H, Hu~T, Liu~Y, et~al. {TimesNet}: {Temporal 2D}-variation modeling for
+  general time series analysis. In: Proceedings of the 11th International
+  Conference on Learning Representations ({ICLR}); 2023. p. 1--23.
+  \urlprefix\url{https://openreview.net/forum?id=ju_Uqw384Oq}.
+
+\bibitem{zhou2022}
+Zhou~T, Ma~Z, Wen~Q, et~al. {FEDformer}: {Frequency} enhanced decomposed
+  transformer for long-term series forecasting. In: Proceedings of the 39th
+  International Conference on Machine Learning ({ICML}); 2022. p. 27268--27286;
+  Proceedings of Machine Learning Research.
+  \urlprefix\url{https://proceedings.mlr.press/v162/zhou22g.html}.
+
+\bibitem{Wang2024}
+Wang~S, Wu~H, Shi~X, et~al. {TimeMixer}: {Decomposable} multiscale mixing for
+  time series forecasting. In: Proceedings of the 12th International Conference
+  on Learning Representations ({ICLR}); 2024. p. 1--26.
+  \urlprefix\url{https://openreview.net/forum?id=7oLshfEIC2}.
+
+\bibitem{Wang2022}
+Wang~X, Huang~J, Li~J, et~al. Assessing the impact of machine learning
+  algorithms on crop yield estimation from multi-temporal {MODIS} data.
+  International Journal of Applied Earth Observation and Geoinformation.
+  2022;\hspace{0pt}107:102681.
+
+\bibitem{Jeong2016}
+Jeong~JH, Resop~JP, Mueller~ND, et~al. Random forests for global and regional
+  crop yield predictions. {PLOS ONE}. 2016;\hspace{0pt}11(6):e0156571.
+
+\bibitem{Li2019}
+Li~Y, Guan~K, Yu~A, et~al. Toward building a transparent statistical model for
+  improving crop yield prediction: {Modeling} rainfed corn in the {US}. Field
+  Crops Research. 2019;\hspace{0pt}234:141--150.
+
+\bibitem{Kshetri2017}
+Kshetri~N. Can blockchain strengthen the {Internet of Things}? IT Professional.
+  2017;\hspace{0pt}19(4):68--72.
+
+\bibitem{Ge2017}
+Ge~L, Brewster~C, Spek~J, et~al. Blockchain for agriculture and food:
+  {Findings} from the pilot study. Wageningen Economic Research; 2017.
+  2017-112.
+
+\bibitem{Antonucci2019}
+Antonucci~F, Figorilli~S, Costa~C, et~al. A review on blockchain applications
+  in the agri-food sector. Journal of the Science of Food and Agriculture.
+  2019;\hspace{0pt}99(14):6129--6138.
+
+\bibitem{VanKlompenburg2020}
+Van~Klompenburg~T, Kassahun~A, Catal~C. Crop yield prediction using machine
+  learning: {A} systematic literature review. Computers and Electronics in
+  Agriculture. 2020;\hspace{0pt}177:105709.
+
+\bibitem{Hochreiter1997}
+Hochreiter~S, Schmidhuber~J. Long short-term memory. Neural Computation.
+  1997;\hspace{0pt}9(8):1735--1780.
+
+\bibitem{Vaswani2017}
+Vaswani~A, Shazeer~N, Parmar~N, et~al. Attention {Is} {All} {You} {Need}. In:
+  Advances in Neural Information Processing Systems ({NeurIPS}); 2017. p.
+  5998--6008.
+  \urlprefix\url{https://papers.nips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html}.
+
+\bibitem{Zeng2023}
+Zeng~A, Chen~M, Zhang~L, et~al. Are {Transformers} effective for time series
+  forecasting? In: Proceedings of the 37th {AAAI} Conference on Artificial
+  Intelligence; Vol.~37; 2023. p. 11121--11128.
+
+\bibitem{Wolpert1992}
+Wolpert~DH. Stacked generalization. Neural Networks.
+  1992;\hspace{0pt}5(2):241--259.
+
+\bibitem{FriedmanHasTib2009}
+Friedman~J, Hastie~T, Tibshirani~R. The elements of statistical learning:
+  {Data} mining, inference, and prediction. 2nd ed. New York: Springer; 2009.
+
+\bibitem{ChenGuestrin2016}
+Chen~T, Guestrin~C. {XGBoost}: {A} scalable tree boosting system. In:
+  Proceedings of the 22nd {ACM SIGKDD} International Conference on Knowledge
+  Discovery and Data Mining; 2016. p. 785--794.
+
+\bibitem{Lundberg2017}
+Lundberg~SM, Lee~SI. A unified approach to interpreting model predictions. In:
+  Advances in Neural Information Processing Systems ({NeurIPS}); 2017. p.
+  4765--4774.
+  \urlprefix\url{https://papers.nips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html}.
+
+\bibitem{DES1995_2021}
+{Directorate of Economics and Statistics (DES)}. Agricultural statistics at a
+  glance (1995--2021) ; 2021. Compilation of annual reports.
+
+\bibitem{ICRISAT_VDSA}
+{International Crops Research Institute for the Semi-Arid Tropics (ICRISAT)}.
+  Village dynamics in south asia (vdsa) database ; 2023. Accessed: 2026-04-22;
+  \urlprefix\url{https://vdsa.icrisat.org}.
+
+\bibitem{Faye2024}
+Faye~C, Diouf~AA, Ndiaye~O, et~al. Combining {UAV} and {Sentinel-2} data for
+  millet canopy cover estimation in heterogeneous agricultural landscapes of
+  {Senegal}. IEEE Journal of Selected Topics in Applied Earth Observations and
+  Remote Sensing. 2024;\hspace{0pt}17:6201--6215.
+
+\bibitem{Diallo2024}
+Diallo~MD, Niang~A, Sow~AA, et~al. Textural indices from {UAV} imagery improve
+  millet yield estimation in {Sahelian} agroforestry systems. IEEE Access.
+  2024;\hspace{0pt}12:133205--133218.
+
+\bibitem{Diouf2022}
+Diouf~AA, Brandt~M, Verger~A, et~al. Forage biomass monitoring in {Sahelian}
+  rangelands using satellite earth observation data. Frontiers in Environmental
+  Science. 2022;\hspace{0pt}10:931299.
+
+\bibitem{Li2020}
+Li~T, Sahu~AK, Talwalkar~A, et~al. Federated learning: {Challenges}, methods,
+  and future directions. IEEE Signal Processing Magazine.
+  2020;\hspace{0pt}37(3):50--60.
+
+\end{thebibliography}

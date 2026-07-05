@@ -1,0 +1,159 @@
+DATASET_PAPER_12 - PACKAGE INVENTORY
+=====================================
+Created: April 10, 2026
+For: Figshare Open Science Repository Upload
+
+STRUCTURE:
+----------
+dataset_paper_12/
+├── README.md                                    [Documentation - complete usage guide]
+├── DeepTemporalEnsemble_Gueye_final_corrected.tex    [LaTeX manuscript source]
+├── DeepTemporalEnsemble_Gueye_final_corrected.pdf    [Compiled PDF]
+│
+├── scripts/                                     [3 Python implementation files]
+│   ├── millet_pipeline_miel_corrected.py       [PyTorch deep learning pipeline]
+│   ├── simulation_corrected_sklearn.py         [Scikit-learn baseline + stacking]
+│   └── generate_india_data_and_optimize.py     [India validation data generation]
+│
+├── data/                                        [3 CSV datasets]
+│   ├── aggregated_results.csv                  [Senegal results, 3 seeds aggregated]
+│   ├── india_crop_yield_synthetic.csv          [India synthetic validation data]
+│   └── india_model_comparison.csv              [Model comparison on India data]
+│
+├── figures/                                     [33 PNG visualizations]
+│   ├── *parity*.png                            [Predicted vs actual plots (10 files)]
+│   ├── india_model_comparison.png              [India results visualization]
+│   ├── india_feature_importance.png            [Feature rankings India]
+│   ├── shap_feature_importance_mlp.png        [SHAP importance plot]
+│   └── [other diagnostic plots]                [Residuals, Q-Q plots, saliency maps]
+│
+└── results/                                     [3 JSON analysis reports]
+    ├── aggregated_metrics.json                 [Summary statistics 3 seeds]
+    ├── india_summary.json                      [India experiment metadata]
+    └── leakage_audit_report.json               [Data leakage verification audit]
+
+FILE COUNT VERIFICATION:
+------------------------
+Root files:     2 (1 TeX + 1 PDF manuscript)
+Scripts:        3 Python files
+Data:           3 CSV files
+Figures:        33 PNG visualizations
+Results:        3 JSON reports
+Documentation:  1 README.md
+TOTAL:          45 files organized in 5 subdirectories
+
+KEY CONTENTS BY SECTION:
+------------------------
+MANUSCRIPT:
+  - DeepTemporalEnsemble_Gueye_final_corrected.tex
+    * Complete paper with all corrections
+    * Includes 2 appendices (Leakage audit, Blockchain provenance)
+    * 9 strategic sections covering methodology, results, India validation
+
+IMPLEMENTATION (Python Scripts):
+  1. PyTorch Pipeline (117 KB)
+     - TimesNet, FEDformerLite, TimeMixer base learners
+     - MLP meta-learner (300-150-75 units)
+     - Data leakage corrections [C1-C10]
+  
+  2. Scikit-learn Pipeline (41 KB)
+     - 6 base learners: Ridge, RandomForest, GradientBoosting, XGBoost, HistGradientBoosting, ExtraTreesRegressor
+     - PCA-LogReg meta-learner (10 PCA components)
+     - Stacking with out-of-fold meta-features
+     - Data leakage corrections [FIX-1 to FIX-6]
+  
+  3. India Validation (18 KB)
+     - Generates synthetic 32-state × 27-year dataset
+     - Non-linear agronomic relationships
+     - Hybrid Stacking vs XGBoost comparison
+
+DATASETS:
+  1. aggregated_results.csv (1 KB)
+     - Senegal millet yield predictions
+     - 4,116 zone-year observations (14 regions × windowed)
+     - 3 random seeds aggregated
+  
+  2. india_crop_yield_synthetic.csv (58 KB)
+     - 32 Indian states × 27 years = 864 observations
+     - 7 agronomic features with realistic non-linear relationships
+     - External validation target
+  
+  3. india_model_comparison.csv (98 bytes)
+     - Hybrid Stacking R²=0.743 vs XGBoost R²=0.721
+     - 3.1% improvement by stacking on non-linear data
+
+VISUALIZATIONS (33 PNG files):
+  SENEGAL DIAGNOSTICS:
+    - 10 Parity plots (predicted vs actual for all models)
+    - India model comparison visualization
+    - Feature importance (SHAP) for MLP
+    - [Additional: residuals, Q-Q plots, saliency maps from seed_0]
+  
+  INDIA VALIDATION:
+    - india_model_comparison.png (Hybrid Stacking vs XGBoost)
+    - india_feature_importance.png (Feature rankings)
+
+RESULTS & AUDIT:
+  1. aggregated_metrics.json (2 KB)
+     - Mean/std metrics across 3 seeds
+     - Model performance comparison
+  
+  2. india_summary.json (587 bytes)
+     - India dataset metadata
+     - Experiment configuration
+  
+  3. leakage_audit_report.json (2 KB)
+     - Comprehensive verification of 5 leakage vectors
+     - Confirms corrections applied
+
+COMPATIBILITY & REPRODUCIBILITY:
+---------------------------------
+Requirements documented in README.md:
+  - PyTorch >= 2.1.0
+  - scikit-learn >= 1.3.0
+  - XGBoost >= 1.7.0
+  - SHAP >= 0.42.0
+  - pandas, numpy, scipy
+
+All scripts are self-contained and can run independently.
+Data is pre-processed and ready for analysis.
+
+FIGSHARE UPLOAD READINESS:
+---------------------------
+✓ Dataset package complete and organized
+✓ Clear folder structure for browsing
+✓ Comprehensive README.md with usage instructions
+✓ All Python codes included (reproducibility)
+✓ Datasets in CSV format (standard format)
+✓ Visualizations in PNG format (publisher-friendly)
+✓ Results files for verification
+✓ Complete manuscript (TeX + PDF)
+✓ Audit reports for transparency
+
+RECOMMENDED UPLOAD NOTES FOR FIGSHARE:
+--------------------------------------
+Title: Deep Temporal Ensemble for Millet Yield Prediction in Senegal - 
+       Supplementary Data, Code, and Results
+
+Description:
+This package contains the complete implementation, datasets, and analysis 
+results for the paper on millet yield prediction using hybrid ensemble 
+learning. Includes:
+- Two independent implementations (PyTorch and scikit-learn)
+- Comprehensive data leakage audit with fixes
+- Senegal historical data (14 regions, 2000-2020)
+- India synthetic validation dataset
+- 33 diagnostic visualizations
+- Complete results and metrics
+
+Keywords: 
+millet, yield prediction, deep learning, ensemble learning, African agriculture,
+temporal sequences, scikit-learn, PyTorch, hybrid stacking
+
+License: [SELECT APPROPRIATE LICENSE - CC-BY 4.0 recommended for open science]
+
+Authors: Gueye et al.
+
+-----
+Dataset prepared: April 10, 2026
+Status: Ready for figshare publication
