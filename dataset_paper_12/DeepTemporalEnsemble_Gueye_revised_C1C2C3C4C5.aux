@@ -2,216 +2,28 @@
 \providecommand\hyper@newdestlabel[2]{}
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
-\citation{FAO2021}
-\citation{Sall2020}
-\citation{Lobell2010}
-\citation{Burke2021}
-\citation{Kamilaris2018}
-\citation{Cedric2022}
-\citation{Casino2019}
-\citation{wu2023}
-\citation{zhou2022}
-\citation{Wang2024}
-\citation{Wang2022}
-\citation{Jeong2016}
-\citation{Li2019}
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{2}{section.1}\protected@file@percent }
-\citation{Kshetri2017}
-\citation{Casino2019}
-\citation{Ge2017}
-\citation{Antonucci2019}
-\citation{VanKlompenburg2020}
-\citation{Hochreiter1997}
-\citation{wu2023}
-\citation{wu2023}
 \@writefile{toc}{\contentsline {section}{\numberline {2}Fundamentals and Related Work}{3}{section.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Data Provenance and Agricultural Data Trust}{3}{subsection.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Hybrid Temporal Models for Yield Prediction}{3}{subsection.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.1}TimesNet}{3}{subsubsection.2.2.1}\protected@file@percent }
-\citation{Vaswani2017}
-\citation{zhou2022}
-\citation{Wang2024}
-\citation{Zeng2023}
-\citation{Wolpert1992}
-\citation{Wang2022}
-\citation{Jeong2016}
-\citation{Li2019}
-\citation{VanKlompenburg2020}
-\citation{FriedmanHasTib2009}
-\citation{ChenGuestrin2016}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.2}FEDformerLite}{4}{subsubsection.2.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.3}TimeMixer}{4}{subsubsection.2.2.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Ensemble Stacking and Meta-Learner Design}{4}{subsection.2.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Toward the Proposed Framework}{4}{subsection.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Crop Yield Prediction in Data-Constrained Settings}{3}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Temporal Deep Learning and the Short-Sequence Problem}{3}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Boosting and Honest Tabular Baselines}{3}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Leakage, Validation, and Scientific Reliability}{3}{subsection.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Position of the Present Study}{4}{subsection.2.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {3}Input Data and Descriptive Statistics}{4}{section.3}\protected@file@percent }
 \newlabel{sec:data}{{3}{4}{Input Data and Descriptive Statistics}{section.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Dataset and Feature Engineering}{4}{subsection.3.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Statistical summary of the main agroecological features ($n = 4{,}116$ zone--year records, 49 features, 14 regions, 2000--2020).}}{5}{table.1}\protected@file@percent }
-\newlabel{tab:feature_summary}{{1}{5}{Statistical summary of the main agroecological features ($n = 4{,}116$ zone--year records, 49 features, 14 regions, 2000--2020)}{table.1}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.1.1}Correlation Structure of Input Features}{5}{subsubsection.3.1.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces National millet yields in Senegal (2000--2020, selected years).}}{6}{table.2}\protected@file@percent }
-\newlabel{tab:national_yields}{{2}{6}{National millet yields in Senegal (2000--2020, selected years)}{table.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Pearson correlation heatmap of all input features. Darker colours indicate stronger correlations (red for positive, blue for negative). The block structure confirms groups of related variables and justifies the use of multiple base learners with different inductive biases.}}{6}{figure.1}\protected@file@percent }
-\newlabel{fig:correlation_heatmap}{{1}{6}{Pearson correlation heatmap of all input features. Darker colours indicate stronger correlations (red for positive, blue for negative). The block structure confirms groups of related variables and justifies the use of multiple base learners with different inductive biases}{figure.1}{}}
-\citation{wu2023}
-\citation{zhou2022}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Top ten features by absolute Pearson correlation with millet yield.}}{7}{table.3}\protected@file@percent }
-\newlabel{tab:corr_with_yield}{{3}{7}{Top ten features by absolute Pearson correlation with millet yield}{table.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Data Integrity and Optional Provenance Certification}{7}{subsection.3.2}\protected@file@percent }
-\newlabel{sec:data_integrity}{{3.2}{7}{Data Integrity and Optional Provenance Certification}{subsection.3.2}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4}Base Neural Architectures}{7}{section.4}\protected@file@percent }
-\newlabel{sec:models}{{4}{7}{Base Neural Architectures}{section.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}TimesNet}{7}{subsection.4.1}\protected@file@percent }
-\newlabel{eq:timesnet}{{1}{7}{TimesNet}{equation.1}{}}
-\citation{Wang2024}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}FEDformerLite}{8}{subsection.4.2}\protected@file@percent }
-\newlabel{eq:fedformer}{{2}{8}{FEDformerLite}{equation.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}TimeMixer}{8}{subsection.4.3}\protected@file@percent }
-\newlabel{eq:timemixer}{{3}{8}{TimeMixer}{equation.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Prediction Heads and Loss Function}{8}{subsection.4.4}\protected@file@percent }
-\newlabel{eq:loss}{{4}{8}{Prediction Heads and Loss Function}{equation.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Stacking Meta-Learner Strategies}{9}{section.5}\protected@file@percent }
-\newlabel{sec:stacking}{{5}{9}{Stacking Meta-Learner Strategies}{section.5}{}}
-\newlabel{eq:metafeat}{{5}{9}{Stacking Meta-Learner Strategies}{equation.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}MLP Full Meta-Learner}{9}{subsection.5.1}\protected@file@percent }
-\newlabel{eq:mlp_stack}{{6}{9}{MLP Full Meta-Learner}{equation.6}{}}
-\newlabel{eq:mlp_loss}{{7}{9}{MLP Full Meta-Learner}{equation.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}PCA--Logistic Regression Meta-Learner}{9}{subsection.5.2}\protected@file@percent }
-\newlabel{eq:pca}{{8}{9}{PCA--Logistic Regression Meta-Learner}{equation.8}{}}
-\newlabel{eq:pca_logreg}{{9}{9}{PCA--Logistic Regression Meta-Learner}{equation.9}{}}
-\citation{Lundberg2017}
-\@writefile{toc}{\contentsline {section}{\numberline {6}End-to-End Workflow and Implementation}{10}{section.6}\protected@file@percent }
-\newlabel{sec:impl}{{6}{10}{End-to-End Workflow and Implementation}{section.6}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces End-to-end workflow. Three frequency-domain and multi-resolution neural base learners are trained in parallel; their out-of-fold predictions are concatenated with raw features to form the meta-feature matrix, which is passed to the stacking meta-learner (MLP or PCA--LogReg) for final yield estimation. The MLP uses a uniform training budget of 50 epochs across all evaluations (temporal validation, zone-grouped CV, pruning), ensuring full comparability of reported results.}}{11}{figure.2}\protected@file@percent }
-\newlabel{fig:workflow}{{2}{11}{End-to-end workflow. Three frequency-domain and multi-resolution neural base learners are trained in parallel; their out-of-fold predictions are concatenated with raw features to form the meta-feature matrix, which is passed to the stacking meta-learner (MLP or PCA--LogReg) for final yield estimation. The MLP uses a uniform training budget of 50 epochs across all evaluations (temporal validation, zone-grouped CV, pruning), ensuring full comparability of reported results}{figure.2}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Results and Model Evaluation}{11}{section.7}\protected@file@percent }
-\newlabel{sec:results}{{7}{11}{Results and Model Evaluation}{section.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Experimental Setup and Reproducibility}{11}{subsection.7.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Leakage Audit: Confirmation of No Data Leakage}{11}{subsection.7.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Aggregated leakage-corrected performance across three random seeds (mean $\pm $ std). XGBoost baseline operates on 49 leakage-free flat tabular features (no temporal window). All target-derived features are zeroed at the last input timestep.}}{12}{table.4}\protected@file@percent }
-\newlabel{tab:allseeds}{{4}{12}{Aggregated leakage-corrected performance across three random seeds (mean $\pm $ std). XGBoost baseline operates on 49 leakage-free flat tabular features (no temporal window). All target-derived features are zeroed at the last input timestep}{table.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}XGBoost Baseline Comparison}{12}{subsection.7.3}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Leakage-corrected performance: XGBoost flat baseline vs.\ stacking meta-learners (seed~$= 0$). XGBoost receives 49 leakage-free features as a flat vector; stacking uses sklearn-based base regressors on the same feature set.}}{12}{table.5}\protected@file@percent }
-\newlabel{tab:baseline}{{5}{12}{Leakage-corrected performance: XGBoost flat baseline vs.\ stacking meta-learners (seed~$= 0$). XGBoost receives 49 leakage-free features as a flat vector; stacking uses sklearn-based base regressors on the same feature set}{table.5}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {7.3.1}XGBoost Hyperparameter Search Summary}{12}{subsubsection.7.3.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces XGBoost hyperparameter search summary and selected configurations (Senegal leakage-corrected pipeline, seed=0). Default XGBoost shows superior performance ($R^2 = 0.821$) compared to the tuned variant ($R^2 = 0.740$). This counter-intuitive result is mechanistically explained by the near-linear autocorrelation structure of the corrected Senegal dataset ($T=4$, low interannual variance): lower learning rate (0.05) combined with deeper trees (max\_depth=7) and subsampling introduces stochastic variance that outweighs any gain in nonlinear expressivity on data where complex interactions are absent. The random search used the same zone-grouped temporal split as final evaluation, confirming no validation mismatch. Naive tuning degrades performance on this low-variance dataset; default hyperparameters are robustly adapted to its bias--variance profile.}}{13}{table.6}\protected@file@percent }
-\newlabel{tab:xgboost_hparam}{{6}{13}{XGBoost hyperparameter search summary and selected configurations (Senegal leakage-corrected pipeline, seed=0). Default XGBoost shows superior performance ($R^2 = 0.821$) compared to the tuned variant ($R^2 = 0.740$). This counter-intuitive result is mechanistically explained by the near-linear autocorrelation structure of the corrected Senegal dataset ($T=4$, low interannual variance): lower learning rate (0.05) combined with deeper trees (max\_depth=7) and subsampling introduces stochastic variance that outweighs any gain in nonlinear expressivity on data where complex interactions are absent. The random search used the same zone-grouped temporal split as final evaluation, confirming no validation mismatch. Naive tuning degrades performance on this low-variance dataset; default hyperparameters are robustly adapted to its bias--variance profile}{table.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Corrected Stacking Meta-Learner Results}{13}{subsection.7.4}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Corrected (leakage-free) stacking meta-learner performance (mean $\pm $ std over three seeds). Results are substantially lower than pre-correction values, exposing the magnitude of the leakage bias.}}{13}{table.7}\protected@file@percent }
-\newlabel{tab:stacking}{{7}{13}{Corrected (leakage-free) stacking meta-learner performance (mean $\pm $ std over three seeds). Results are substantially lower than pre-correction values, exposing the magnitude of the leakage bias}{table.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.5}Hyperparameter Tuning of the Corrected MLP Meta-Learner}{13}{subsection.7.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.6}Ablation Study}{13}{subsection.7.6}\protected@file@percent }
-\newlabel{sec:ablation}{{7.6}{13}{Ablation Study}{subsection.7.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Best corrected MLP meta-learner configuration (sklearn \texttt  {MLPRegressor}, random search over 20 trials, seed~$=0$).}}{14}{table.8}\protected@file@percent }
-\newlabel{tab:hpopt}{{8}{14}{Best corrected MLP meta-learner configuration (sklearn \texttt {MLPRegressor}, random search over 20 trials, seed~$=0$)}{table.8}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Ablation study (seed~$=0$). Base learners use a reduced configuration (one layer, 10~epochs); the ensemble uses the full tuned MLP (50~epochs).}}{14}{table.9}\protected@file@percent }
-\newlabel{tab:ablation}{{9}{14}{Ablation study (seed~$=0$). Base learners use a reduced configuration (one layer, 10~epochs); the ensemble uses the full tuned MLP (50~epochs)}{table.9}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Ablation study bar chart (seed~$=0$). Blue bars: individual reduced base learners ($R^2 \approx 0.55$--$0.69$). Orange bar: full ensemble with undertrained base models ($R^2 = 0.351$). The degradation illustrates that adequate base-model training is a prerequisite for effective stacking.}}{14}{figure.3}\protected@file@percent }
-\newlabel{fig:ablation}{{3}{14}{Ablation study bar chart (seed~$=0$). Blue bars: individual reduced base learners ($R^2 \approx 0.55$--$0.69$). Orange bar: full ensemble with undertrained base models ($R^2 = 0.351$). The degradation illustrates that adequate base-model training is a prerequisite for effective stacking}{figure.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.7}Statistical Significance: MLP Stacking vs.\ PCA--LogReg}{15}{subsection.7.7}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Bland--Altman plot for the corrected XGBoost\_default model (seed~$=0$, $R^2 = 0.821$). Limits of agreement are substantially narrower than the pre-correction MLP stacking, confirming genuine predictive accuracy.}}{15}{figure.4}\protected@file@percent }
-\newlabel{fig:blandaltman}{{4}{15}{Bland--Altman plot for the corrected XGBoost\_default model (seed~$=0$, $R^2 = 0.821$). Limits of agreement are substantially narrower than the pre-correction MLP stacking, confirming genuine predictive accuracy}{figure.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.8}Weight Pruning}{15}{subsection.7.8}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Residual distribution for the corrected XGBoost\_default (seed~$=0$). The distribution is approximately centred at zero with slight right skew at high yields, consistent with mild under-prediction during drought years.}}{16}{figure.5}\protected@file@percent }
-\newlabel{fig:residuals}{{5}{16}{Residual distribution for the corrected XGBoost\_default (seed~$=0$). The distribution is approximately centred at zero with slight right skew at high yields, consistent with mild under-prediction during drought years}{figure.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces MLP weight pruning results (pre-correction pipeline, seed~$=0$). Provided for architectural reference; all predictive performance figures cited elsewhere in this paper use the leakage-corrected results.}}{16}{table.10}\protected@file@percent }
-\newlabel{tab:pruning}{{10}{16}{MLP weight pruning results (pre-correction pipeline, seed~$=0$). Provided for architectural reference; all predictive performance figures cited elsewhere in this paper use the leakage-corrected results}{table.10}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.9}Interpretability}{17}{subsection.7.9}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces SHAP global feature importance for the tuned MLP meta-learner (seed~$=0$), computed on the \textbf  {post-leakage-correction pipeline}. Agroclimatic anomaly features (\texttt  {anomaly}, \texttt  {anomaly\_pct}) and lagged yields (\texttt  {yield\_lag1}, \texttt  {yield\_kg\_ha}) are the primary drivers.}}{17}{figure.6}\protected@file@percent }
-\newlabel{fig:shap}{{6}{17}{SHAP global feature importance for the tuned MLP meta-learner (seed~$=0$), computed on the \textbf {post-leakage-correction pipeline}. Agroclimatic anomaly features (\texttt {anomaly}, \texttt {anomaly\_pct}) and lagged yields (\texttt {yield\_lag1}, \texttt {yield\_kg\_ha}) are the primary drivers}{figure.6}{}}
-\citation{DES1995_2021}
-\citation{ICRISAT_VDSA}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.10}Dynamic Zone-Grouped Cross-Validation}{18}{subsection.7.10}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Zone-grouped cross-validation results by fold (seed~$=0$).}}{18}{table.11}\protected@file@percent }
-\newlabel{tab:cvfolds}{{11}{18}{Zone-grouped cross-validation results by fold (seed~$=0$)}{table.11}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Zone-grouped cross-validation aggregate statistics (seed~$=0$).}}{18}{table.12}\protected@file@percent }
-\newlabel{tab:cvaggreg}{{12}{18}{Zone-grouped cross-validation aggregate statistics (seed~$=0$)}{table.12}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.11}Summary of Corrected Senegal Evaluation}{18}{subsection.7.11}\protected@file@percent }
-\newlabel{sec:senegal_summary}{{7.11}{18}{Summary of Corrected Senegal Evaluation}{subsection.7.11}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.12}External Validation: India Multi-State Crop Yield Dataset}{18}{subsection.7.12}\protected@file@percent }
-\newlabel{sec:india}{{7.12}{18}{External Validation: India Multi-State Crop Yield Dataset}{subsection.7.12}{}}
-\citation{ICRISAT_VDSA}
-\citation{DES1995_2021}
-\citation{DES1995_2021}
-\citation{Lobell2010}
-\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Leakage-corrected full model comparison (seed~$=0$). XGBoost operates on 49 leakage-free flat tabular features. All five target-derived features are zeroed at the last input timestep for sequential models.}}{19}{table.13}\protected@file@percent }
-\newlabel{tab:fullsummary}{{13}{19}{Leakage-corrected full model comparison (seed~$=0$). XGBoost operates on 49 leakage-free flat tabular features. All five target-derived features are zeroed at the last input timestep for sequential models}{table.13}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {7.12.1}Dataset Description, Generation Protocol, and Non-Linear Relationships}{19}{subsubsection.7.12.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {7.12.2}Optimized Hybrid Stacking Architecture}{20}{subsubsection.7.12.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {7.12.3}India Validation Results}{20}{subsubsection.7.12.3}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces India crop yield external validation (32 states, 1995--2021, temporal split: last 22\% of years per state). The Optimized Hybrid Stacking surpasses XGBoost across all three metrics, with $3.1\%$ relative improvement in $R^2$ and $9.4\%$ relative improvement in MAE.}}{20}{table.14}\protected@file@percent }
-\newlabel{tab:india}{{14}{20}{India crop yield external validation (32 states, 1995--2021, temporal split: last 22\% of years per state). The Optimized Hybrid Stacking surpasses XGBoost across all three metrics, with $3.1\%$ relative improvement in $R^2$ and $9.4\%$ relative improvement in MAE}{table.14}{}}
-\citation{Faye2024}
-\citation{Diallo2024}
-\citation{Diouf2022}
-\citation{VanKlompenburg2020}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {7.12.4}Statistical Significance of India Results}{21}{subsubsection.7.12.4}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces India dataset external validation: parity plots (XGBoost left, Hybrid Stacking centre) and residual histograms (right). The Hybrid Stacking prediction cloud lies closer to the 1:1 diagonal and its residuals are more symmetric, consistent with better capture of non-linear yield variation.}}{21}{figure.7}\protected@file@percent }
-\newlabel{fig:india_comparison}{{7}{21}{India dataset external validation: parity plots (XGBoost left, Hybrid Stacking centre) and residual histograms (right). The Hybrid Stacking prediction cloud lies closer to the 1:1 diagonal and its residuals are more symmetric, consistent with better capture of non-linear yield variation}{figure.7}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8}Discussion}{21}{section.8}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Positioning against the Local Remote Sensing and Digital Agroecology Literature}{21}{subsection.8.1}\protected@file@percent }
-\citation{Lobell2010}
-\citation{Lobell2010}
-\citation{VanKlompenburg2020}
-\citation{Faye2024}
-\citation{Wang2022}
-\citation{Jeong2016}
-\citation{Li2020}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Model-Level Findings}{22}{subsection.8.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Limitations and Future Work}{22}{subsection.8.3}\protected@file@percent }
-\newlabel{sec:limitations}{{8.3}{22}{Limitations and Future Work}{subsection.8.3}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{23}{section.9}\protected@file@percent }
-\citation{Gueye2026data}
-\@writefile{toc}{\contentsline {section}{\numberline {Appendix A}Formal Data Leakage Audit and Correction}{25}{appendix.A}\protected@file@percent }
-\newlabel{app:leakage}{{Appendix A}{25}{Formal Data Leakage Audit and Correction}{appendix.A}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {Appendix A.1}Leakage Vector 1: Overlapping Windows (Passed)}{25}{subsection.A.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {Appendix A.2}Leakage Vector 2: Future Information in the Temporal Split (Passed)}{25}{subsection.A.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {Appendix A.3}Leakage Vector 3: Meta-Feature Contamination (Passed)}{26}{subsection.A.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {Appendix A.4}Feature Scaler Isolation (Passed)}{26}{subsection.A.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {Appendix A.5}Leakage Vector 4: Target-Derived Features at the Prediction Timestep (\textbf  {FAILED})}{26}{subsection.A.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {Appendix A.5.1}Correction Procedure}{26}{subsubsection.A.5.1}\protected@file@percent }
-\bibstyle{tfnlm}
-\bibdata{text_francis2avrilfinale}
-\bibcite{FAO2021}{1}
-\bibcite{Sall2020}{2}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {Appendix A.5.2}Impact of the Correction}{27}{subsubsection.A.5.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {Appendix A.6}Summary}{27}{subsection.A.6}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {Appendix A1}{\ignorespaces Leakage audit summary. Vectors 1--4 were checked; Vector~4 revealed a critical leakage that has been corrected in all reported results.}}{27}{table.A.1}\protected@file@percent }
-\newlabel{tab:leakage_audit}{{Appendix A1}{27}{Leakage audit summary. Vectors 1--4 were checked; Vector~4 revealed a critical leakage that has been corrected in all reported results}{table.A.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {Appendix B}Optional Blockchain Provenance Layer}{27}{appendix.B}\protected@file@percent }
-\newlabel{app:blockchain}{{Appendix B}{27}{Optional Blockchain Provenance Layer}{appendix.B}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {Appendix B.1}Motivation and Scope}{27}{subsection.B.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {Appendix B.2}Cryptographic Commitment Scheme}{27}{subsection.B.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {Appendix B.3}Relationship to Predictive Performance}{27}{subsection.B.3}\protected@file@percent }
-\bibcite{Lobell2010}{3}
-\bibcite{Burke2021}{4}
-\bibcite{Kamilaris2018}{5}
-\bibcite{Cedric2022}{6}
-\bibcite{Casino2019}{7}
-\bibcite{wu2023}{8}
-\bibcite{zhou2022}{9}
-\bibcite{Wang2024}{10}
-\bibcite{Wang2022}{11}
-\bibcite{Jeong2016}{12}
-\bibcite{Li2019}{13}
-\bibcite{Kshetri2017}{14}
-\bibcite{Ge2017}{15}
-\bibcite{Antonucci2019}{16}
-\bibcite{VanKlompenburg2020}{17}
-\bibcite{Hochreiter1997}{18}
-\@writefile{lot}{\contentsline {table}{\numberline {Appendix B1}{\ignorespaces On-chain record schema (optional transparency layer).}}{28}{table.B.1}\protected@file@percent }
-\newlabel{tab:blockchain}{{Appendix B1}{28}{On-chain record schema (optional transparency layer)}{table.B.1}{}}
-\bibcite{Vaswani2017}{19}
-\bibcite{Zeng2023}{20}
-\bibcite{Wolpert1992}{21}
-\bibcite{FriedmanHasTib2009}{22}
-\bibcite{ChenGuestrin2016}{23}
-\bibcite{Lundberg2017}{24}
-\bibcite{DES1995_2021}{25}
-\bibcite{ICRISAT_VDSA}{26}
-\bibcite{Faye2024}{27}
-\bibcite{Diallo2024}{28}
-\bibcite{Diouf2022}{29}
-\bibcite{Li2020}{30}
-\bibcite{Gueye2026data}{31}
-\gdef \@abspage@last{29}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Dataset, Sample Construction, and Feature Engineering}{4}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Feature Risk and Target Proximity}{4}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Optional Provenance Layer}{4}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Base Neural Architectures}{5}{section.4}\protected@file@percent }
+\newlabel{sec:models}{{4}{5}{Base Neural Architectures}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Why $T=4$ Changes the Interpretation}{5}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results and Model Evaluation}{5}{section.5}\protected@file@percent }
+\newlabel{sec:results}{{5}{5}{Results and Model Evaluation}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Main Corrected Result: XGBoost Dominates on Real Senegal Data}{5}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Interpretation of the Reversal}{5}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}India-Based Calibrated Synthetic Validation}{5}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{6}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Limitations}{6}{subsection.6.1}\protected@file@percent }
+\newlabel{sec:limitations}{{6.1}{6}{Limitations}{subsection.6.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{6}{section.7}\protected@file@percent }
+\gdef \@abspage@last{6}
