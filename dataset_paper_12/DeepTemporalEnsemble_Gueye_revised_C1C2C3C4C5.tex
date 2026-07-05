@@ -54,7 +54,7 @@ Adrien Basse\textsuperscript{a}
 \maketitle
 
 \begin{abstract}
-\rev{We revisit millet yield prediction in Senegal under a strict leakage-aware evaluation protocol and short temporal context ($T=4$ years). The study starts from 294 zone--year observations collected across 14 Senegalese regions for 2000--2020 and evaluates both temporal deep-learning ensembles and flat tabular baselines after a formal audit of target leakage. The audit identifies five target-derived variables contaminating the final prediction timestep; once corrected, the ranking of models changes substantially. Under the reviewer-support baseline analysis aggregated over the available random seeds, RandomForest and GradientBoosting slightly outperform XGBoost, while all corrected tabular baselines remain far below the inflated values observed before leakage control. The main contribution of this work is therefore methodological rather than promotional: we provide a five-point leakage audit, honest benchmarking against tabular baselines, clarification of sample construction under non-overlapping windows, an ablation on lagged-yield dependence, and a discussion of the limits of deep temporal models for short annual agricultural sequences. An optional provenance layer is retained only as an operational transparency add-on and is not part of the predictive contribution.}
+\rev{We revisit millet yield prediction in Senegal under a strict leakage-aware evaluation protocol and short temporal context ($T=4$ years). The analysis starts from 294 zone--year observations distributed over 14 regions and 21 annual time points (2000--2020). After imposing non-overlapping window construction ($T=4$, stride $=4$), the effective modelling sample comprises 70 disjoint windows, including 56 training windows and 14 validation windows. A five-point leakage audit was performed to remove target-derived variables from the prediction timestep and to enforce strict temporal and zone-aware evaluation. Under this corrected sklearn-based benchmark, XGBoost emerges as the strongest model on the real Senegal dataset (mean across three seeds: MAE = 0.126, RMSE = 0.200, $R^2 = 0.821$), followed by GradientBoosting ($R^2 = 0.768$), whereas the tuned MLP stacking model remains clearly inferior on the real data ($R^2 = 0.504$). In contrast, on India-based calibrated synthetic validation with richer nonlinear structure, the optimized hybrid stacking model outperforms tuned XGBoost ($R^2 = 0.743$ vs. 0.721). The revised contribution is therefore methodological and comparative rather than promotional: leakage-aware evaluation changes the scientific ranking of models, honest tabular baselines dominate on the real Senegal benchmark, and stacking becomes advantageous only under more complex synthetic nonlinear conditions.}
 \end{abstract}
 
 \textbf{Keywords:} \rev{millet yield prediction; data leakage audit; short temporal sequences; XGBoost; hybrid stacking; TimesNet; FEDformerLite; TimeMixer; Senegal; calibrated synthetic validation.}
@@ -67,16 +67,16 @@ Adrien Basse\textsuperscript{a}
 
 \rev{Despite rapid progress in machine learning for crop monitoring, the practical deployment of yield models in low-data environments remains constrained by three recurring issues. First, the available datasets are typically small, noisy, heterogeneous, and assembled from multiple reporting systems. Second, annual agricultural histories often provide only short usable sequences, which limits the effective regime of sophisticated temporal deep-learning architectures. Third, evaluation protocols can be unintentionally optimistic when target-adjacent variables or overlapping temporal windows leak information from the prediction year into the training process.}
 
-\rev{These issues are particularly important in the present study. The original motivation was to examine whether a deep temporal ensemble built from TimesNet, FEDformerLite, and TimeMixer could improve millet yield prediction relative to simpler alternatives. However, reviewer comments led us to re-examine the full pipeline and revealed a more important methodological result: once target leakage is removed and strict temporal evaluation is enforced, the apparent superiority of complex models becomes much less certain, and simpler tabular baselines remain highly competitive.}
+\rev{These issues are particularly important in the present study. The original motivation was to examine whether a deep temporal ensemble built from TimesNet, FEDformerLite, and TimeMixer could improve millet yield prediction relative to simpler alternatives. Reviewer comments, however, motivated a full audit of the pipeline and revealed a more important methodological result: once leakage is removed and evaluation is made fully honest, the strongest and most reproducible performance on the real Senegal data comes from a corrected tabular benchmark, not from the proposed temporal stacking architecture.}
 
-\rev{The revised paper is therefore centred on four questions: (i) which features and pipeline stages are vulnerable to leakage in annual millet yield prediction; (ii) how much performance inflation is caused by these leakages; (iii) whether a deep temporal stacking framework remains competitive once leakage is removed; and (iv) under what conditions a more complex ensemble may still be useful relative to a strong tabular baseline.}
+\rev{The revised paper is therefore centred on four questions: (i) which features and pipeline stages are vulnerable to leakage in annual millet yield prediction; (ii) how much performance inflation is caused by these leakages; (iii) whether a deep temporal stacking framework remains competitive once leakage is removed; and (iv) under what conditions a more complex hybrid stack may still be useful relative to a strong tabular baseline.}
 
 \rev{Accordingly, the main contributions of the revised manuscript are as follows:}
 \begin{itemize}
   \item \rev{a formal five-point audit of target leakage and validation leakage in the millet yield prediction pipeline;}
   \item \rev{a corrected, leakage-free evaluation protocol with non-overlapping windows, strict temporal splits, and zone-grouped validation;}
-  \item \rev{an honest benchmark showing that corrected tabular baselines remain competitive on the real Senegal dataset after leakage control;}
-  \item \rev{an ablation-based interpretation of why short-sequence temporal deep models are difficult to justify when $T=4$ and lagged yield features dominate;}
+  \item \rev{an honest benchmark showing that XGBoost is the strongest operational model on the real Senegal dataset after correction;}
+  \item \rev{an interpretation of why short-sequence temporal deep models are difficult to justify when $T=4$ and the effective sample size is small;}
   \item \rev{a reclassified India-based calibrated synthetic validation used only to test behavior under stronger nonlinear structure, not as a true external observational validation.}
 \end{itemize}
 
@@ -94,7 +94,7 @@ Adrien Basse\textsuperscript{a}
 
 \subsection{Boosting and Honest Tabular Baselines}
 
-\rev{Gradient-boosted trees and related ensemble methods remain strong baselines for structured agronomic data because they can exploit nonlinear interactions among lagged variables, climate covariates, and static descriptors without requiring explicit sequence modelling. When the dominant signal is encoded by legitimate lagged yield variables and short-horizon temporal dependencies, boosting can match or outperform more elaborate deep temporal pipelines.}
+\rev{Gradient-boosted trees and related ensemble methods remain strong baselines for structured agronomic data because they can exploit nonlinear interactions among lagged variables, climate covariates, and static descriptors without requiring explicit sequence modelling. When the dominant signal is encoded by leakage-safe aggregated predictors and the effective temporal depth is short, boosting can outperform more elaborate deep temporal pipelines.}
 
 \subsection{Leakage, Validation, and Scientific Reliability}
 
@@ -107,7 +107,7 @@ Adrien Basse\textsuperscript{a}
 
 \rev{The Senegal analysis is based on 294 zone--year observations covering 14 administrative regions over 2000--2020. These 294 observations are the fundamental statistical units before temporal window construction. To avoid overlap-induced leakage, temporal windows are created with non-overlapping stride equal to the window length. The modelling window length is fixed at $T=4$ years.}
 
-\rev{The Senegal dataset contains 294 raw zone--year observations across 14 administrative regions and 21 annual time points (2000--2020). After constructing temporal samples with sequence length $T=4$ and non-overlapping stride equal to the window length, the effective modelling dataset comprises 70 disjoint windows in total, including 56 training windows and 14 validation windows. These counts were identical across all three random seeds (mean $\pm$ standard deviation: 70 $\pm$ 0 total windows, 56 $\pm$ 0 training windows, and 14 $\pm$ 0 validation windows), confirming that the sample construction procedure is deterministic once the leakage-safe temporal protocol is imposed.}
+\rev{The Senegal dataset therefore contains 294 raw zone--year observations across 14 administrative regions and 21 annual time points (2000--2020). After constructing temporal samples with sequence length $T=4$ and non-overlapping stride equal to the window length, the effective modelling dataset comprises 70 disjoint windows in total, including 56 training windows and 14 validation windows. These counts were identical across all three random seeds (mean $\pm$ standard deviation: 70 $\pm$ 0 total windows, 56 $\pm$ 0 training windows, and 14 $\pm$ 0 validation windows), confirming that the sample construction procedure is deterministic once the leakage-safe temporal protocol is imposed.}
 
 \begin{table}[htbp]
 \centering
@@ -129,11 +129,11 @@ Adrien Basse\textsuperscript{a}
 \end{tabular}
 \end{table}
 
-\rev{The feature space combines climatic indicators, vegetation indices, soil descriptors, and historical/contextual yield variables. Of particular importance are lagged yield variables such as \texttt{yield\_lag1} and \texttt{yield\_lag2}, which encode legitimate historical information and therefore require explicit ablation testing rather than automatic removal.}
+\rev{The feature space combines climatic indicators, vegetation indices, soil descriptors, and historical/contextual yield variables. Of particular importance are yield-derived variables such as \texttt{yield\_kg\_ha}, \texttt{yield\_t\_ha}, \texttt{anomaly}, \texttt{anomaly\_pct}, and \texttt{yield\_ma3}, which were identified as leakage-prone when used at the prediction timestep.}
 
 \subsection{Feature Risk and Target Proximity}
 
-\rev{Several variables in the original pipeline were either exact transformations of the target or closely adjacent to it. The leakage audit specifically identified five problematic features at the prediction timestep: \texttt{yield\_kg\_ha}, \texttt{yield\_t\_ha}, \texttt{anomaly}, \texttt{anomaly\_pct}, and \texttt{yield\_ma3}. These are now treated as leakage-prone and excluded from the final prediction timestep.}
+\rev{The leakage audit specifically identified five problematic features at the prediction timestep: \texttt{yield\_kg\_ha}, \texttt{yield\_t\_ha}, \texttt{anomaly}, \texttt{anomaly\_pct}, and \texttt{yield\_ma3}. These are now treated as leakage-prone and excluded from the final prediction timestep. All reported Senegal results in this revised manuscript are based on the corrected sklearn branch using this leakage-aware protocol.}
 
 \subsection{Optional Provenance Layer}
 
@@ -146,81 +146,77 @@ Adrien Basse\textsuperscript{a}
 
 \subsection{Why $T=4$ Changes the Interpretation}
 
-\rev{The reviewer concern about the short sequence length is well taken. With only four annual steps, the effective frequency resolution is very limited, and the models cannot exploit the full temporal structure for which they were originally designed. This limitation explains why strong tabular baselines remain highly competitive under the corrected protocol.}
+\rev{The reviewer concern about the short sequence length is well taken. With only four annual steps, the effective frequency resolution is very limited, and the models cannot exploit the full temporal structure for which they were originally designed. This limitation helps explain why corrected tabular baselines remain stronger and more reproducible on the Senegal benchmark than the more elaborate stacking branch.}
 
 \section{Results and Model Evaluation}
 \label{sec:results}
 
 \rev{All results reported in this revised manuscript are leakage-aware. The five target-derived features identified by the audit are removed from the prediction timestep, non-overlapping temporal windows are enforced, and all train/validation operations are isolated by fold.}
 
-\subsection{Corrected Baseline Performance Averaged Across Seeds}
+\subsection{Main Corrected Result on the Real Senegal Benchmark}
 
-\rev{Reviewer-support baseline analyses were available for two fully populated seed directories on GitHub (seed\_0 and seed\_1), while the third seed directory did not contain the same exported baseline files. Because the files for seed\_0 and seed\_1 were numerically identical, the mean values across the available exported seeds are equal to the individual values and the standard deviation is effectively zero. These results should therefore be interpreted as stable across the exported baseline runs.}
+\rev{The most important empirical result of the revision is that, once leakage is removed and evaluation is restricted to the corrected sklearn benchmark, XGBoost becomes the strongest model on the real Senegal dataset. Across three seeds, XGBoost with default settings achieves MAE = 0.126, RMSE = 0.200, and $R^2 = 0.821$, clearly outperforming the tuned MLP stacking model (MAE = 0.261, RMSE = 0.332, $R^2 = 0.504$). GradientBoosting also remains highly competitive ($R^2 = 0.768$), while PCA-LogReg stacking performs poorly ($R^2 = -0.127$).}
 
 \begin{table}[htbp]
 \centering
-\caption{\rev{Corrected classical baseline performance on the Senegal dataset. Means are computed across the available exported seed baseline files on GitHub (seed\_0 and seed\_1), which were numerically identical.}}
-\label{tab:corrected_baselines_mean}
+\caption{\rev{Leakage-aware Senegal benchmark aggregated across three seeds for the corrected sklearn branch.}}
+\label{tab:senegal_corrected_main}
 \begin{tabular}{lcccc}
 \toprule
-\rev{Model} & \rev{MAE mean} & \rev{RMSE mean} & \rev{$R^2$ mean} & \rev{$R^2_{adj}$ mean} \\
+\rev{Model} & \rev{MAE (mean)} & \rev{RMSE (mean)} & \rev{$R^2$ (mean)} & \rev{$R^2$ std} \\
 \midrule
-\rev{LinearRegression} & \rev{0.4253} & \rev{0.5627} & \rev{-0.4212} & \rev{-17.4755} \\
-\rev{Ridge} & \rev{0.3745} & \rev{0.4928} & \rev{-0.0898} & \rev{-13.1669} \\
-\rev{RandomForest} & \rev{0.3771} & \rev{0.4403} & \rev{0.1299} & \rev{-10.3115} \\
-\rev{GradientBoosting} & \rev{0.4003} & \rev{0.4611} & \rev{0.0458} & \rev{-11.4048} \\
-\rev{XGBoost\_default} & \rev{0.3701} & \rev{0.4585} & \rev{0.0566} & \rev{-11.2644} \\
+\rev{XGBoost\_default} & \rev{0.1257} & \rev{0.1997} & \rev{0.8211} & \rev{0.0000} \\
+\rev{GradientBoosting} & \rev{0.1381} & \rev{0.2272} & \rev{0.7683} & \rev{0.0000} \\
+\rev{XGBoost\_tuned} & \rev{0.1826} & \rev{0.2409} & \rev{0.7396} & \rev{0.0000} \\
+\rev{LinearRegression} & \rev{0.2362} & \rev{0.2692} & \rev{0.6748} & \rev{0.0000} \\
+\rev{Ridge} & \rev{0.2357} & \rev{0.2696} & \rev{0.6737} & \rev{0.0000} \\
+\rev{RandomForest} & \rev{0.1938} & \rev{0.2734} & \rev{0.6644} & \rev{0.0000} \\
+\rev{MLP\_Stacking\_Tuned} & \rev{0.2607} & \rev{0.3325} & \rev{0.5040} & \rev{0.0018} \\
+\rev{MLP\_Stacking\_default} & \rev{0.3968} & \rev{0.5100} & \rev{-0.1674} & \rev{0.0132} \\
+\rev{PCA\_LogReg\_Stacking} & \rev{0.4219} & \rev{0.5011} & \rev{-0.1269} & \rev{0.0000} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\rev{Under this corrected reviewer-support baseline analysis, RandomForest attains the highest exported $R^2$ (0.1299), followed by XGBoost\_default (0.0566) and GradientBoosting (0.0458). Although these values are modest, they are more scientifically credible than the inflated results obtained before leakage control and they support the reviewers' concern that strong claims of superiority should be avoided under short-sequence, low-sample conditions.}
+\rev{These corrected results directly alter the interpretation of the original manuscript. On the real Senegal benchmark, the strongest evidence now supports XGBoost rather than the proposed temporal stacking model. The tuned MLP stack remains better than the simpler PCA-LogReg meta-learner, but it does not exceed the best tabular baseline on the real data.}
 
-\subsection{Lag-Feature Ablation}
+\subsection{Interpretation of the Reversal}
 
-\rev{We additionally examined a lag-feature ablation using the exported \texttt{lag\_ablation\_results.csv} files available on GitHub for seed\_0 and seed\_1. As with the corrected baseline files, the exported values were numerically identical across these available seed directories, yielding zero standard deviation in the averaged summary.}
-
-\begin{table}[htbp]
-\centering
-\caption{\rev{Lag-feature ablation results averaged across the available exported seed files on GitHub (seed\_0 and seed\_1).}}
-\label{tab:lag_ablation_mean}
-\begin{tabular}{llcccc}
-\toprule
-\rev{Model} & \rev{Feature set} & \rev{MAE mean} & \rev{RMSE mean} & \rev{$R^2$ mean} & \rev{$R^2_{adj}$ mean} \\
-\midrule
-\rev{LinearRegression} & \rev{full} & \rev{0.4272} & \rev{0.6241} & \rev{-0.7479} & \rev{-21.7221} \\
-\rev{Ridge} & \rev{full} & \rev{0.3550} & \rev{0.5099} & \rev{-0.1667} & \rev{-14.1671} \\
-\rev{RandomForest} & \rev{full} & \rev{0.3764} & \rev{0.4334} & \rev{0.1570} & \rev{-9.9587} \\
-\rev{GradientBoosting} & \rev{full} & \rev{0.3613} & \rev{0.4197} & \rev{0.2094} & \rev{-9.2781} \\
-\rev{XGBoost\_default} & \rev{full} & \rev{0.3685} & \rev{0.4441} & \rev{0.1147} & \rev{-10.5088} \\
-\rev{LinearRegression} & \rev{no\_lag\_yield} & \rev{0.4253} & \rev{0.5627} & \rev{-0.4212} & \rev{-17.4755} \\
-\rev{Ridge} & \rev{no\_lag\_yield} & \rev{0.3745} & \rev{0.4928} & \rev{-0.0898} & \rev{-13.1669} \\
-\rev{RandomForest} & \rev{no\_lag\_yield} & \rev{0.3771} & \rev{0.4403} & \rev{0.1299} & \rev{-10.3115} \\
-\rev{GradientBoosting} & \rev{no\_lag\_yield} & \rev{0.4003} & \rev{0.4611} & \rev{0.0458} & \rev{-11.4048} \\
-\rev{XGBoost\_default} & \rev{no\_lag\_yield} & \rev{0.3701} & \rev{0.4585} & \rev{0.0566} & \rev{-11.2644} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\rev{These ablation outputs indicate that the exported reviewer-support results do not support a strong claim of dramatic dependence on lagged-yield features in a simple one-directional way; rather, the relative ranking of models remains unstable and modest under the corrected protocol. This reinforces the revised interpretation of the manuscript: leakage control and sample realism matter more than promotional claims about any single architecture.}
+\rev{This performance reversal is consistent with the structure of the corrected Senegal dataset. First, the effective sample size after honest non-overlapping windowing is small (70 windows total). Second, the annual temporal depth is only $T=4$, which limits the benefit of architectures designed for richer periodic or multi-scale temporal structure. Third, the strongest predictive signal on the corrected benchmark can be captured effectively by tabular nonlinear models operating on leakage-safe aggregated features. In this setting, a strong gradient-boosted tree baseline is more appropriate than a more complex temporal stack.}
 
 \subsection{India-Based Calibrated Synthetic Validation}
 
 \rev{The revised manuscript no longer describes the India experiment as a true external observational validation. Instead, it is explicitly described as India-based calibrated synthetic validation. Its role is to test whether more complex ensemble architectures become relatively more useful under richer nonlinear agronomic structure than is present in the corrected Senegal benchmark.}
 
+\begin{table}[htbp]
+\centering
+\caption{\rev{India-based calibrated synthetic validation.}}
+\label{tab:india_validation}
+\begin{tabular}{lccc}
+\toprule
+\rev{Model} & \rev{MAE} & \rev{RMSE} & \rev{$R^2$} \\
+\midrule
+\rev{XGBoost\_tuned} & \rev{0.7531} & \rev{1.0177} & \rev{0.7209} \\
+\rev{Optimized\_Hybrid\_Stacking} & \rev{0.6820} & \rev{0.9760} & \rev{0.7433} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\rev{On this calibrated synthetic India benchmark, the optimized hybrid stacking model outperforms tuned XGBoost by $\Delta R^2 = 0.0224$ (0.7433 vs. 0.7209) and also improves MAE (0.6820 vs. 0.7531). This result supports a more nuanced interpretation of the hybrid architecture: it is not the best choice on the corrected real Senegal benchmark, but it can become advantageous when the underlying data-generating process contains richer nonlinear interactions than those effectively available in the Senegal data.}
+
 \section{Discussion}
 
-\rev{The revised findings change the central message of the paper. The main value of the study is not a demonstration that deep temporal stacking universally improves millet yield prediction. Rather, it is a demonstration that leakage-aware evaluation can substantially alter model interpretation, that short annual sequences constrain the usefulness of sophisticated temporal architectures, and that simpler corrected baselines remain strong reference points.}
+\rev{The revised findings change the central message of the paper. The main value of the study is not a demonstration that deep temporal stacking universally improves millet yield prediction. Rather, it is a demonstration that leakage-aware evaluation can substantially alter model interpretation, that short annual sequences constrain the usefulness of sophisticated temporal architectures, and that honest tabular baselines can dominate on real low-sample agronomic data.}
 
-\rev{From an operational perspective, the implication is clear: under the present Senegal data regime, strong claims of superiority for temporal deep ensembles are not warranted without careful qualification. The corrected reviewer-support baseline analysis shows only modest predictive power overall, which is itself an important scientific result because it highlights the difficulty of the task under strict leakage control.}
+\rev{From an operational perspective, the implication is clear: under the present Senegal data regime, a leakage-aware XGBoost benchmark is more appropriate than the proposed deep temporal ensemble for real-world deployment. At the same time, the India-based calibrated synthetic validation shows that the hybrid stacking idea should not be discarded entirely; instead, its usefulness is conditional on the complexity of the nonlinear structure present in the data.}
 
 \subsection{Limitations}
 \label{sec:limitations}
 
-\rev{The revised manuscript acknowledges several limitations explicitly. First, the Senegal dataset remains relatively small at the effective annual-sequence level. Second, the sequence length of four years is short for temporal deep-learning architectures designed for richer periodic structure. Third, the India experiment is synthetic and calibrated rather than a true independent observational external validation. Fourth, although lagged variables remain important to test, the exported reviewer-support ablation results do not by themselves justify a simple mechanistic conclusion about their dominance. Finally, feature-engineering choices and data quality constraints remain important sources of uncertainty.}
+\rev{The revised manuscript acknowledges several limitations explicitly. First, the Senegal dataset remains relatively small at the effective annual-sequence level. Second, the sequence length of four years is short for temporal deep-learning architectures designed for richer periodic structure. Third, the India experiment is synthetic and calibrated rather than a true independent observational external validation. Fourth, the strongest claims of model superiority cannot be generalized beyond the corrected sklearn benchmark used here. Future work should prioritize longer temporal histories, broader external validation, and further robustness testing of hybrid architectures under alternative feature sets and larger datasets.}
 
 \section{Conclusion}
 
-\rev{This revised study shows that the most important scientific contribution is methodological honesty. After auditing and correcting target leakage, the predictive ranking of models becomes more conservative, and strong claims of superiority are no longer justified by the corrected reviewer-support analyses alone. The manuscript is therefore reframed around leakage auditing, transparent sample construction, cautious benchmarking, and the limitations of deep temporal architectures under short annual sequences. Future work should prioritize longer temporal histories, true external observational validation, and broader tests of robustness under varying feature availability.}
+\rev{This revised study shows that the most important scientific contribution is methodological honesty. After auditing and correcting target leakage, the real Senegal millet yield benchmark favors XGBoost rather than the proposed temporal stacking model. The strongest corrected result is obtained by XGBoost ($R^2 = 0.821$), while the tuned MLP stacking model remains substantially weaker on the real data ($R^2 = 0.504$). However, under richer nonlinear synthetic conditions inspired by India data, the optimized hybrid stack recovers an advantage over tuned XGBoost. The revised conclusion is therefore balanced: honest tabular baselines should dominate the interpretation of the Senegal benchmark, whereas hybrid stacking remains a conditional research direction rather than the principal operational recommendation.}
 
 \end{document}
