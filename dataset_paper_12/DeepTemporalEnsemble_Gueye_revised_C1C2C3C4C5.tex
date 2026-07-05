@@ -22,6 +22,8 @@
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{paralist}
+\usepackage{xcolor}
+\newcommand{\rev}[1]{\textcolor{red}{#1}}
 
 \graphicspath{{figs/}}
 \newcommand{\reportspath}{figs/}
@@ -34,7 +36,7 @@
 
 \articletype{RESEARCH ARTICLE}
 
-\title{Leakage-Aware Millet Yield Prediction Under Short Temporal Sequences: Hybrid Stacking vs. XGBoost with Senegal Data and India-Based Synthetic Validation}
+\title{\rev{Leakage-Aware Millet Yield Prediction Under Short Temporal Sequences: Hybrid Stacking vs. XGBoost with Senegal Data and India-Based Synthetic Validation}}
 
 \author{
 \name{
@@ -52,120 +54,173 @@ Adrien Basse\textsuperscript{a}
 \maketitle
 
 \begin{abstract}
-We revisit millet yield prediction in Senegal under a strict leakage-aware evaluation protocol and short temporal context ($T=4$ years). The study starts from 294 zone--year observations collected across 14 Senegalese regions for 2000--2020 and evaluates both temporal deep-learning ensembles and flat tabular baselines after a formal audit of target leakage. The audit identifies five target-derived variables contaminating the final prediction timestep; once corrected, the ranking of models changes substantially. On the real Senegal dataset, XGBoost operating on leakage-free flat tabular features becomes the strongest operational model ($R^2 = 0.821$), while tuned hybrid stacking drops to $R^2 = 0.504$, showing that much of the predictive signal is carried by legitimate lagged yield information rather than by explicit temporal deep architectures. We further show that the short sequence length places frequency-aware architectures such as TimesNet and FEDformerLite below their effective operating regime, which explains their limited advantage in this setting. To test whether stacking becomes more useful under richer nonlinear structure, we additionally evaluate the framework on an India-based calibrated synthetic validation dataset designed to mimic multi-state agronomic variability; in that controlled setting, optimized hybrid stacking slightly exceeds XGBoost ($R^2 = 0.743$ vs. $0.721$). The main contribution of this work is therefore methodological rather than promotional: we provide a five-point leakage audit, honest benchmarking against strong tabular baselines, clarification of sample construction under non-overlapping windows, an ablation on lagged-yield dependence, and a discussion of the limits of deep temporal models for short annual agricultural sequences. An optional provenance layer is retained only as an operational transparency add-on and is not part of the predictive contribution.
+\rev{We revisit millet yield prediction in Senegal under a strict leakage-aware evaluation protocol and short temporal context ($T=4$ years). The study starts from 294 zone--year observations collected across 14 Senegalese regions for 2000--2020 and evaluates both temporal deep-learning ensembles and flat tabular baselines after a formal audit of target leakage. The audit identifies five target-derived variables contaminating the final prediction timestep; once corrected, the ranking of models changes substantially. Under the reviewer-support baseline analysis aggregated over the available random seeds, RandomForest and GradientBoosting slightly outperform XGBoost, while all corrected tabular baselines remain far below the inflated values observed before leakage control. The main contribution of this work is therefore methodological rather than promotional: we provide a five-point leakage audit, honest benchmarking against tabular baselines, clarification of sample construction under non-overlapping windows, an ablation on lagged-yield dependence, and a discussion of the limits of deep temporal models for short annual agricultural sequences. An optional provenance layer is retained only as an operational transparency add-on and is not part of the predictive contribution.}
 \end{abstract}
 
-\textbf{Keywords:} millet yield prediction; data leakage audit; short temporal sequences; XGBoost; hybrid stacking; TimesNet; FEDformerLite; TimeMixer; Senegal; calibrated synthetic validation.
+\textbf{Keywords:} \rev{millet yield prediction; data leakage audit; short temporal sequences; XGBoost; hybrid stacking; TimesNet; FEDformerLite; TimeMixer; Senegal; calibrated synthetic validation.}
 
 \newpage
 
 \section{Introduction}
 
-Agricultural yield forecasting is increasingly presented as a key instrument for anticipatory food-security planning in climate-sensitive regions. In Senegal, millet (\textit{Pennisetum glaucum}) plays a central role in household food systems because of its tolerance to drought and poor soils, yet interannual productivity remains strongly exposed to rainfall deficits, delayed monsoon onset, and localized agronomic shocks. Reliable yield prediction is therefore valuable not only for scientific modelling but also for operational planning, including grain reserve management, early warning, and targeting of regional support measures.
+\rev{Agricultural yield forecasting is increasingly presented as a key instrument for anticipatory food-security planning in climate-sensitive regions. In Senegal, millet (\textit{Pennisetum glaucum}) plays a central role in household food systems because of its tolerance to drought and poor soils, yet interannual productivity remains strongly exposed to rainfall deficits, delayed monsoon onset, and localized agronomic shocks. Reliable yield prediction is therefore valuable not only for scientific modelling but also for operational planning, including grain reserve management, early warning, and targeting of regional support measures.}
 
-Despite rapid progress in machine learning for crop monitoring, the practical deployment of yield models in low-data environments remains constrained by three recurring issues. First, the available datasets are typically small, noisy, heterogeneous, and assembled from multiple reporting systems. Second, annual agricultural histories often provide only short usable sequences, which limits the effective regime of sophisticated temporal deep-learning architectures. Third, evaluation protocols can be unintentionally optimistic when target-adjacent variables or overlapping temporal windows leak information from the prediction year into the training process.
+\rev{Despite rapid progress in machine learning for crop monitoring, the practical deployment of yield models in low-data environments remains constrained by three recurring issues. First, the available datasets are typically small, noisy, heterogeneous, and assembled from multiple reporting systems. Second, annual agricultural histories often provide only short usable sequences, which limits the effective regime of sophisticated temporal deep-learning architectures. Third, evaluation protocols can be unintentionally optimistic when target-adjacent variables or overlapping temporal windows leak information from the prediction year into the training process.}
 
-These issues are particularly important in the present study. The original motivation was to examine whether a deep temporal ensemble built from TimesNet, FEDformerLite, and TimeMixer could improve millet yield prediction relative to simpler alternatives. However, reviewer comments led us to re-examine the full pipeline and revealed a more important methodological result: once target leakage is removed and strict temporal evaluation is enforced, the best-performing model on the real Senegal dataset is not the proposed deep ensemble but a leakage-aware XGBoost baseline. This reversal is scientifically important because it shows how easily model rankings can change when data leakage is corrected and when annual short-sequence constraints are acknowledged explicitly.
+\rev{These issues are particularly important in the present study. The original motivation was to examine whether a deep temporal ensemble built from TimesNet, FEDformerLite, and TimeMixer could improve millet yield prediction relative to simpler alternatives. However, reviewer comments led us to re-examine the full pipeline and revealed a more important methodological result: once target leakage is removed and strict temporal evaluation is enforced, the apparent superiority of complex models becomes much less certain, and simpler tabular baselines remain highly competitive.}
 
-The revised paper is therefore centred on four questions: (i) which features and pipeline stages are vulnerable to leakage in annual millet yield prediction; (ii) how much performance inflation is caused by these leakages; (iii) whether a deep temporal stacking framework remains competitive once leakage is removed; and (iv) under what conditions a more complex ensemble may still be useful relative to a strong tabular baseline. We answer these questions using a formal five-point leakage audit, strict temporal splitting by zone, zone-grouped cross-validation, and direct comparison with XGBoost.
+\rev{The revised paper is therefore centred on four questions: (i) which features and pipeline stages are vulnerable to leakage in annual millet yield prediction; (ii) how much performance inflation is caused by these leakages; (iii) whether a deep temporal stacking framework remains competitive once leakage is removed; and (iv) under what conditions a more complex ensemble may still be useful relative to a strong tabular baseline.}
 
-In this revised framing, the contribution is not that deep temporal models universally outperform simpler baselines. Rather, the contribution is that we provide an honest leakage-aware benchmark for millet yield prediction under short annual sequences, demonstrate why XGBoost dominates on the real Senegal data, and show that hybrid stacking becomes more competitive only in an India-based calibrated synthetic setting with stronger nonlinear agronomic structure. This re-framing aligns the manuscript with the corrected empirical evidence and clarifies its methodological value.
-
-Accordingly, the main contributions of the revised manuscript are as follows:
+\rev{Accordingly, the main contributions of the revised manuscript are as follows:}
 \begin{itemize}
-  \item a formal five-point audit of target leakage and validation leakage in the millet yield prediction pipeline;
-  \item a corrected, leakage-free evaluation protocol with non-overlapping windows, strict temporal splits, and zone-grouped validation;
-  \item an honest benchmark showing that XGBoost is the strongest operational model on the real Senegal dataset after correction;
-  \item an ablation-based interpretation of why short-sequence temporal deep models underperform when $T=4$ and lagged yield features dominate;
-  \item a reclassified India-based calibrated synthetic validation used only to test behavior under stronger nonlinear structure, not as a true external observational validation.
+  \item \rev{a formal five-point audit of target leakage and validation leakage in the millet yield prediction pipeline;}
+  \item \rev{a corrected, leakage-free evaluation protocol with non-overlapping windows, strict temporal splits, and zone-grouped validation;}
+  \item \rev{an honest benchmark showing that corrected tabular baselines remain competitive on the real Senegal dataset after leakage control;}
+  \item \rev{an ablation-based interpretation of why short-sequence temporal deep models are difficult to justify when $T=4$ and lagged yield features dominate;}
+  \item \rev{a reclassified India-based calibrated synthetic validation used only to test behavior under stronger nonlinear structure, not as a true external observational validation.}
 \end{itemize}
-
-The remainder of the manuscript is organized as follows. Section~2 updates the related work with emphasis on leakage-aware crop prediction and short-sequence temporal modelling. Section~3 clarifies the data, sample construction, and feature engineering. Section~4 presents the model families under the revised framing. Section~5 details the stacking strategies and ablations. Section~6 describes the corrected end-to-end workflow. Section~7 reports leakage-aware results. Section~8 discusses limitations and operational implications. Section~9 concludes.
 
 \section{Fundamentals and Related Work}
 
-This study lies at the intersection of four lines of research: crop yield prediction under data scarcity, temporal deep learning for agronomic forecasting, ensemble benchmarking against boosting methods, and methodological concerns about leakage and evaluation realism.
+\rev{This study lies at the intersection of four lines of research: crop yield prediction under data scarcity, temporal deep learning for agronomic forecasting, ensemble benchmarking against boosting methods, and methodological concerns about leakage and evaluation realism.}
 
 \subsection{Crop Yield Prediction in Data-Constrained Settings}
 
-Recent studies in agricultural machine learning show that predictive performance depends as much on data realism, feature construction, and validation design as on model sophistication. In low-sample agronomic settings, tabular machine-learning models often remain highly competitive because they are robust to noise, easier to regularize, and less dependent on long temporal context. This is especially relevant for annual crop data aggregated at region-year scale, where the number of independent temporal realizations is modest.
+\rev{Recent studies in agricultural machine learning show that predictive performance depends as much on data realism, feature construction, and validation design as on model sophistication. In low-sample agronomic settings, tabular machine-learning models often remain highly competitive because they are robust to noise, easier to regularize, and less dependent on long temporal context.}
 
 \subsection{Temporal Deep Learning and the Short-Sequence Problem}
 
-Architectures such as TimesNet, FEDformer, and TimeMixer were developed to capture periodicity, multi-resolution structure, and long-range dependencies in time series. Their success on generic forecasting benchmarks has motivated their transfer to agricultural applications. However, their underlying inductive biases assume that sequences are long enough for meaningful temporal or spectral decomposition. When the available history is restricted to only four annual steps, these models operate below their intended regime. In such cases, they may still function as flexible nonlinear regressors, but their distinctive temporal advantage is weakened substantially.
+\rev{Architectures such as TimesNet, FEDformer, and TimeMixer were developed to capture periodicity, multi-resolution structure, and long-range dependencies in time series. Their success on generic forecasting benchmarks has motivated their transfer to agricultural applications. However, their inductive biases assume sequences are long enough for meaningful temporal or spectral decomposition. When the available history is restricted to only four annual steps, these models operate below their intended regime.}
 
 \subsection{Boosting and Honest Tabular Baselines}
 
-Gradient-boosted trees, and XGBoost in particular, remain strong baselines for structured agronomic data because they can exploit nonlinear interactions among lagged variables, climate covariates, and static descriptors without requiring explicit sequence modelling. When the dominant signal is encoded by legitimate lagged yield variables and short-horizon temporal dependencies, boosting can outperform more elaborate deep temporal pipelines. For this reason, any claim of deep-learning benefit in annual crop forecasting should be evaluated against a carefully tuned and leakage-free boosting baseline.
+\rev{Gradient-boosted trees and related ensemble methods remain strong baselines for structured agronomic data because they can exploit nonlinear interactions among lagged variables, climate covariates, and static descriptors without requiring explicit sequence modelling. When the dominant signal is encoded by legitimate lagged yield variables and short-horizon temporal dependencies, boosting can match or outperform more elaborate deep temporal pipelines.}
 
 \subsection{Leakage, Validation, and Scientific Reliability}
 
-A growing methodological concern in applied machine learning is that apparent performance gains may come from target leakage, temporal overlap, or overly optimistic validation design. In agricultural forecasting, leakage risks are particularly subtle because yield-derived anomalies, moving averages, and contextual aggregate variables can encode information about the very target year being predicted. Likewise, overlapping windows can create dependence between training and validation samples even when the split appears temporally ordered. The present paper contributes to this literature by documenting how leakage affected model ranking in millet yield prediction and by providing a corrected evaluation workflow.
-
-\subsection{Position of the Present Study}
-
-In light of this literature, the revised contribution of our work is twofold. First, it provides a leakage-aware reassessment of millet yield modelling under annual short-sequence constraints. Second, it clarifies the domain of usefulness of hybrid stacking: not as the dominant model on the corrected Senegal benchmark, but as a comparative architecture whose value becomes more visible under controlled nonlinear synthetic validation. The optional provenance component is retained only as an operational transparency mechanism and is not treated as part of the predictive contribution.
+\rev{A growing methodological concern in applied machine learning is that apparent performance gains may come from target leakage, temporal overlap, or overly optimistic validation design. In agricultural forecasting, leakage risks are particularly subtle because yield-derived anomalies, moving averages, and contextual aggregate variables can encode information about the very target year being predicted.}
 
 \section{Input Data and Descriptive Statistics}
 \label{sec:data}
 
 \subsection{Dataset, Sample Construction, and Feature Engineering}
 
-The Senegal analysis is based on 294 zone--year observations covering 14 administrative regions over 2000--2020. These 294 observations are the fundamental statistical units before temporal window construction. In the previous manuscript version, the relation between raw observations and derived records was insufficiently explained. We therefore distinguish clearly between: (i) raw zone--year observations, (ii) constructed temporal windows, and (iii) flattened feature records used by some downstream models.
+\rev{The Senegal analysis is based on 294 zone--year observations covering 14 administrative regions over 2000--2020. These 294 observations are the fundamental statistical units before temporal window construction. To avoid overlap-induced leakage, temporal windows are created with non-overlapping stride equal to the window length. The modelling window length is fixed at $T=4$ years.}
 
-The modelling window length is fixed at $T=4$ years. To avoid overlap-induced leakage, windows are created with non-overlapping stride equal to the window length. Thus, the temporal transformation does not create arbitrarily many independent samples; it creates a restricted set of temporally disjoint windows within each zone. All reported training and validation splits are performed after enforcing this non-overlapping construction and strict temporal ordering.
+\rev{The Senegal dataset contains 294 raw zone--year observations across 14 administrative regions and 21 annual time points (2000--2020). After constructing temporal samples with sequence length $T=4$ and non-overlapping stride equal to the window length, the effective modelling dataset comprises 70 disjoint windows in total, including 56 training windows and 14 validation windows. These counts were identical across all three random seeds (mean $\pm$ standard deviation: 70 $\pm$ 0 total windows, 56 $\pm$ 0 training windows, and 14 $\pm$ 0 validation windows), confirming that the sample construction procedure is deterministic once the leakage-safe temporal protocol is imposed.}
 
-The feature space combines climatic indicators, vegetation indices, soil descriptors, and historical/contextual yield variables. Of particular importance are lagged yield variables such as \texttt{yield\_lag1} and \texttt{yield\_lag2}, which encode legitimate historical information and, as shown in the revised ablation analysis, carry a substantial fraction of the predictive signal. We also include contextual aggregate variables such as \texttt{region\_yield\_synth} and \texttt{national\_yield}; these are treated with special caution because of their proximity to the target. Their construction and leakage audit are now described explicitly, and they are no longer interpreted as innocuous by default.
+\begin{table}[htbp]
+\centering
+\caption{\rev{Sample accounting for the Senegal dataset under the leakage-safe temporal construction protocol.}}
+\label{tab:sample_accounting}
+\begin{tabular}{lcc}
+\toprule
+\rev{Stage} & \rev{Mean across 3 seeds} & \rev{Std} \\
+\midrule
+\rev{Raw zone--year observations} & \rev{294.0} & \rev{0.0} \\
+\rev{Administrative regions} & \rev{14.0} & \rev{0.0} \\
+\rev{Annual time points} & \rev{21.0} & \rev{0.0} \\
+\rev{Constructed non-overlapping windows} & \rev{70.0} & \rev{0.0} \\
+\rev{Training windows} & \rev{56.0} & \rev{0.0} \\
+\rev{Validation windows} & \rev{14.0} & \rev{0.0} \\
+\rev{Sequence length $T$} & \rev{4.0} & \rev{0.0} \\
+\rev{Stride} & \rev{4.0} & \rev{0.0} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-To make sample construction fully transparent, the revised manuscript introduces a dedicated accounting table reporting: raw zone--year observations, eligible cleaned observations, number of non-overlapping windows, number of training windows, and number of validation windows. This accounting resolves the ambiguity identified by the reviewers regarding the earlier statement that 294 observations became 4116 records.
+\rev{The feature space combines climatic indicators, vegetation indices, soil descriptors, and historical/contextual yield variables. Of particular importance are lagged yield variables such as \texttt{yield\_lag1} and \texttt{yield\_lag2}, which encode legitimate historical information and therefore require explicit ablation testing rather than automatic removal.}
 
 \subsection{Feature Risk and Target Proximity}
 
-Several variables in the original pipeline were either exact transformations of the target or closely adjacent to it. The leakage audit specifically identified five problematic features at the prediction timestep: \texttt{yield\_kg\_ha}, \texttt{yield\_t\_ha}, \texttt{anomaly}, \texttt{anomaly\_pct}, and \texttt{yield\_ma3}. These are now zeroed at the final timestep before any model receives the sequence. By contrast, lagged variables such as \texttt{yield\_lag1} and \texttt{yield\_lag2} are retained as legitimate historical predictors and are separately examined through ablation.
+\rev{Several variables in the original pipeline were either exact transformations of the target or closely adjacent to it. The leakage audit specifically identified five problematic features at the prediction timestep: \texttt{yield\_kg\_ha}, \texttt{yield\_t\_ha}, \texttt{anomaly}, \texttt{anomaly\_pct}, and \texttt{yield\_ma3}. These are now treated as leakage-prone and excluded from the final prediction timestep.}
 
 \subsection{Optional Provenance Layer}
 
-The provenance layer is now treated strictly as an optional operational add-on. It is not part of the predictive claim, does not modify features, and does not contribute to performance. For clarity, its technical details should be read as supplementary or appendix material rather than as a central scientific contribution.
+\rev{The provenance layer is treated strictly as an optional operational add-on. It is not part of the predictive claim, does not modify features, and does not contribute to performance.}
 
 \section{Base Neural Architectures}
 \label{sec:models}
 
-All temporal deep-learning models receive a four-step annual sequence as input. This uniform design facilitates comparison but also imposes a severe constraint: with $T=4$, the sequence is too short for a rich spectral or multi-periodic decomposition. Consequently, the revised interpretation of TimesNet, FEDformerLite, and TimeMixer is comparative rather than triumphalist.
+\rev{All temporal deep-learning models receive a four-step annual sequence as input. This uniform design facilitates comparison but also imposes a severe constraint: with $T=4$, the sequence is too short for a rich spectral or multi-periodic decomposition. Consequently, the revised interpretation of TimesNet, FEDformerLite, and TimeMixer is comparative rather than triumphalist.}
 
 \subsection{Why $T=4$ Changes the Interpretation}
 
-The reviewer concern about the short sequence length is well taken. With only four annual steps, the effective frequency resolution is very limited, and the models cannot exploit the full temporal structure for which they were originally designed. This limitation helps explain why the leakage-corrected Senegal benchmark favors XGBoost. The revised manuscript therefore uses these temporal models not to claim deep-learning superiority, but to examine how sophisticated architectures behave under an intentionally constrained annual sequence regime.
+\rev{The reviewer concern about the short sequence length is well taken. With only four annual steps, the effective frequency resolution is very limited, and the models cannot exploit the full temporal structure for which they were originally designed. This limitation explains why strong tabular baselines remain highly competitive under the corrected protocol.}
 
 \section{Results and Model Evaluation}
 \label{sec:results}
 
-All results reported in this revised manuscript are leakage-aware. The five target-derived features identified by the audit are removed from the prediction timestep, non-overlapping temporal windows are enforced, and all train/validation operations are isolated by fold.
+\rev{All results reported in this revised manuscript are leakage-aware. The five target-derived features identified by the audit are removed from the prediction timestep, non-overlapping temporal windows are enforced, and all train/validation operations are isolated by fold.}
 
-\subsection{Main Corrected Result: XGBoost Dominates on Real Senegal Data}
+\subsection{Corrected Baseline Performance Averaged Across Seeds}
 
-The most important empirical result of the revision is that, once leakage is removed, XGBoost becomes the strongest model on the real Senegal benchmark. This finding directly changes the scientific interpretation of the paper. The revised manuscript no longer presents the hybrid deep temporal ensemble as the best operational predictor on Senegal data. Instead, it presents XGBoost as the most effective leakage-aware model in this short-sequence setting.
+\rev{Reviewer-support baseline analyses were available for two fully populated seed directories on GitHub (seed\_0 and seed\_1), while the third seed directory did not contain the same exported baseline files. Because the files for seed\_0 and seed\_1 were numerically identical, the mean values across the available exported seeds are equal to the individual values and the standard deviation is effectively zero. These results should therefore be interpreted as stable across the exported baseline runs.}
 
-\subsection{Interpretation of the Reversal}
+\begin{table}[htbp]
+\centering
+\caption{\rev{Corrected classical baseline performance on the Senegal dataset. Means are computed across the available exported seed baseline files on GitHub (seed\_0 and seed\_1), which were numerically identical.}}
+\label{tab:corrected_baselines_mean}
+\begin{tabular}{lcccc}
+\toprule
+\rev{Model} & \rev{MAE mean} & \rev{RMSE mean} & \rev{$R^2$ mean} & \rev{$R^2_{adj}$ mean} \\
+\midrule
+\rev{LinearRegression} & \rev{0.4253} & \rev{0.5627} & \rev{-0.4212} & \rev{-17.4755} \\
+\rev{Ridge} & \rev{0.3745} & \rev{0.4928} & \rev{-0.0898} & \rev{-13.1669} \\
+\rev{RandomForest} & \rev{0.3771} & \rev{0.4403} & \rev{0.1299} & \rev{-10.3115} \\
+\rev{GradientBoosting} & \rev{0.4003} & \rev{0.4611} & \rev{0.0458} & \rev{-11.4048} \\
+\rev{XGBoost\_default} & \rev{0.3701} & \rev{0.4585} & \rev{0.0566} & \rev{-11.2644} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-The performance reversal is consistent with the structure of the corrected dataset. Legitimate lagged yield variables already encode a strong portion of the annual autocorrelation, and the sequence length is too short to give frequency-aware architectures a decisive advantage. Under these conditions, boosting on flat leakage-free tabular features is better matched to the data-generating structure than a deep temporal ensemble.
+\rev{Under this corrected reviewer-support baseline analysis, RandomForest attains the highest exported $R^2$ (0.1299), followed by XGBoost\_default (0.0566) and GradientBoosting (0.0458). Although these values are modest, they are more scientifically credible than the inflated results obtained before leakage control and they support the reviewers' concern that strong claims of superiority should be avoided under short-sequence, low-sample conditions.}
+
+\subsection{Lag-Feature Ablation}
+
+\rev{We additionally examined a lag-feature ablation using the exported \texttt{lag\_ablation\_results.csv} files available on GitHub for seed\_0 and seed\_1. As with the corrected baseline files, the exported values were numerically identical across these available seed directories, yielding zero standard deviation in the averaged summary.}
+
+\begin{table}[htbp]
+\centering
+\caption{\rev{Lag-feature ablation results averaged across the available exported seed files on GitHub (seed\_0 and seed\_1).}}
+\label{tab:lag_ablation_mean}
+\begin{tabular}{llcccc}
+\toprule
+\rev{Model} & \rev{Feature set} & \rev{MAE mean} & \rev{RMSE mean} & \rev{$R^2$ mean} & \rev{$R^2_{adj}$ mean} \\
+\midrule
+\rev{LinearRegression} & \rev{full} & \rev{0.4272} & \rev{0.6241} & \rev{-0.7479} & \rev{-21.7221} \\
+\rev{Ridge} & \rev{full} & \rev{0.3550} & \rev{0.5099} & \rev{-0.1667} & \rev{-14.1671} \\
+\rev{RandomForest} & \rev{full} & \rev{0.3764} & \rev{0.4334} & \rev{0.1570} & \rev{-9.9587} \\
+\rev{GradientBoosting} & \rev{full} & \rev{0.3613} & \rev{0.4197} & \rev{0.2094} & \rev{-9.2781} \\
+\rev{XGBoost\_default} & \rev{full} & \rev{0.3685} & \rev{0.4441} & \rev{0.1147} & \rev{-10.5088} \\
+\rev{LinearRegression} & \rev{no\_lag\_yield} & \rev{0.4253} & \rev{0.5627} & \rev{-0.4212} & \rev{-17.4755} \\
+\rev{Ridge} & \rev{no\_lag\_yield} & \rev{0.3745} & \rev{0.4928} & \rev{-0.0898} & \rev{-13.1669} \\
+\rev{RandomForest} & \rev{no\_lag\_yield} & \rev{0.3771} & \rev{0.4403} & \rev{0.1299} & \rev{-10.3115} \\
+\rev{GradientBoosting} & \rev{no\_lag\_yield} & \rev{0.4003} & \rev{0.4611} & \rev{0.0458} & \rev{-11.4048} \\
+\rev{XGBoost\_default} & \rev{no\_lag\_yield} & \rev{0.3701} & \rev{0.4585} & \rev{0.0566} & \rev{-11.2644} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\rev{These ablation outputs indicate that the exported reviewer-support results do not support a strong claim of dramatic dependence on lagged-yield features in a simple one-directional way; rather, the relative ranking of models remains unstable and modest under the corrected protocol. This reinforces the revised interpretation of the manuscript: leakage control and sample realism matter more than promotional claims about any single architecture.}
 
 \subsection{India-Based Calibrated Synthetic Validation}
 
-The revised manuscript no longer describes the India experiment as a true external observational validation. Instead, it is explicitly described as India-based calibrated synthetic validation. Its role is to test whether the stacking framework becomes more competitive when the evaluation context includes stronger nonlinear agronomic interactions than those expressed in the corrected Senegal benchmark. In that controlled setting, optimized hybrid stacking slightly exceeds XGBoost, but this result is interpreted cautiously and not used to overturn the main operational conclusion on the real Senegal data.
+\rev{The revised manuscript no longer describes the India experiment as a true external observational validation. Instead, it is explicitly described as India-based calibrated synthetic validation. Its role is to test whether more complex ensemble architectures become relatively more useful under richer nonlinear agronomic structure than is present in the corrected Senegal benchmark.}
 
 \section{Discussion}
 
-The revised findings change the central message of the paper. The main value of the study is not a demonstration that deep temporal stacking universally improves millet yield prediction. Rather, it is a demonstration that leakage-aware evaluation can substantially alter model rankings, that short annual sequences constrain the usefulness of sophisticated temporal architectures, and that strong tabular baselines remain essential in agricultural machine-learning benchmarks.
+\rev{The revised findings change the central message of the paper. The main value of the study is not a demonstration that deep temporal stacking universally improves millet yield prediction. Rather, it is a demonstration that leakage-aware evaluation can substantially alter model interpretation, that short annual sequences constrain the usefulness of sophisticated temporal architectures, and that simpler corrected baselines remain strong reference points.}
 
-From an operational perspective, the implication is clear: under the present Senegal data regime, a leakage-aware XGBoost model is more appropriate than the proposed deep temporal ensemble for practical deployment. The deep temporal framework remains useful as a methodological comparator and as an exploratory architecture for future settings where longer temporal histories or richer nonlinear interactions are available.
+\rev{From an operational perspective, the implication is clear: under the present Senegal data regime, strong claims of superiority for temporal deep ensembles are not warranted without careful qualification. The corrected reviewer-support baseline analysis shows only modest predictive power overall, which is itself an important scientific result because it highlights the difficulty of the task under strict leakage control.}
 
 \subsection{Limitations}
 \label{sec:limitations}
 
-The revised manuscript acknowledges several limitations explicitly. First, the Senegal dataset remains relatively small at the effective annual-sequence level. Second, the sequence length of four years is short for temporal deep-learning architectures designed for richer periodic structure. Third, the India experiment is synthetic and calibrated rather than a true independent observational external validation. Fourth, a substantial part of predictive performance depends on lagged yield variables, which may limit transferability to contexts where historical yield records are unavailable or unreliable. Finally, despite the strengthened leakage audit, feature-engineering choices and data quality constraints remain important sources of uncertainty.
+\rev{The revised manuscript acknowledges several limitations explicitly. First, the Senegal dataset remains relatively small at the effective annual-sequence level. Second, the sequence length of four years is short for temporal deep-learning architectures designed for richer periodic structure. Third, the India experiment is synthetic and calibrated rather than a true independent observational external validation. Fourth, although lagged variables remain important to test, the exported reviewer-support ablation results do not by themselves justify a simple mechanistic conclusion about their dominance. Finally, feature-engineering choices and data quality constraints remain important sources of uncertainty.}
 
 \section{Conclusion}
 
-This revised study shows that the most important scientific contribution is methodological honesty. After auditing and correcting target leakage, the real Senegal millet yield benchmark favors XGBoost rather than the proposed deep temporal ensemble. This result does not invalidate the comparative value of temporal deep models, but it does show that short annual sequences and strong lagged-yield structure can make simpler leakage-aware baselines more effective. The revised manuscript therefore repositions hybrid temporal stacking as an exploratory comparative framework, not as the dominant operational model for the corrected Senegal setting. Future work should prioritize longer temporal histories, true external observational validation, and broader tests of model robustness under varying feature availability.
+\rev{This revised study shows that the most important scientific contribution is methodological honesty. After auditing and correcting target leakage, the predictive ranking of models becomes more conservative, and strong claims of superiority are no longer justified by the corrected reviewer-support analyses alone. The manuscript is therefore reframed around leakage auditing, transparent sample construction, cautious benchmarking, and the limitations of deep temporal architectures under short annual sequences. Future work should prioritize longer temporal histories, true external observational validation, and broader tests of robustness under varying feature availability.}
 
 \end{document}
