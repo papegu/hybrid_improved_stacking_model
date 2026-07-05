@@ -1,0 +1,17 @@
+rasterio
+numpy
+opencv-python
+torch
+tqdm
+pandas
+scikit-learn
+matplotlib
+seaborn
+streamlit
+scipy
+shap
+lime
+web3
+xgboost
+catboost
+lightgbm

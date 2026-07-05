@@ -1,0 +1,9 @@
+.venv/
+.vscode/
+__pycache__/
+*.pyc
+outputs/
+processed/
+synthetic/
+raw/
+dataset_paper_12/
