@@ -1,0 +1,34 @@
+[
+  {
+    "stage": "raw_zone_year_observations",
+    "count": 294
+  },
+  {
+    "stage": "n_regions",
+    "count": 14
+  },
+  {
+    "stage": "n_years",
+    "count": 21
+  },
+  {
+    "stage": "constructed_windows_total",
+    "count": 70
+  },
+  {
+    "stage": "constructed_windows_train",
+    "count": 56
+  },
+  {
+    "stage": "constructed_windows_validation",
+    "count": 14
+  },
+  {
+    "stage": "seq_len",
+    "count": 4
+  },
+  {
+    "stage": "stride",
+    "count": 4
+  }
+]

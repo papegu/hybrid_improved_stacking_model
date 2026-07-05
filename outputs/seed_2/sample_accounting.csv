@@ -1,0 +1,9 @@
+stage,count
+raw_zone_year_observations,294
+n_regions,14
+n_years,21
+constructed_windows_total,70
+constructed_windows_train,56
+constructed_windows_validation,14
+seq_len,4
+stride,4

@@ -1,0 +1,46 @@
+{
+  "v1_non_overlapping_windows": {
+    "stride": 4,
+    "seq_len": 4,
+    "sequence_pairs_tested": 36792,
+    "overlapping_pairs": 1722,
+    "status": "FAIL"
+  },
+  "v2_temporal_split_per_zone": {
+    "n_zones_checked": 14,
+    "violations": [],
+    "min_gap_years": 1,
+    "status": "PASS"
+  },
+  "v3_meta_feature_oof": {
+    "description": "Base-model predictions in meta-features are strictly out-of-fold: models trained on train_idx predict on val_idx only. The meta StandardScaler is fitted on X_meta[train] only.",
+    "scaler_fit_on": "train_fold_only",
+    "status": "PASS"
+  },
+  "v4_scaler_isolation": {
+    "tab_scaler": "fitted on train_idx samples only via fit_scalers(dataset, train_idx)",
+    "yield_scaler": "fitted on train_idx last-timestep yields only",
+    "meta_scaler": "fitted on X_meta[tr_meta] only (see run_stacking_comparison)",
+    "classical_baseline_scaler": "[C1] sklearn Pipeline(StandardScaler, model) fitted on X_train only — no val information enters the scaler",
+    "zone_cv_scaler": "[C2] scalers re-fitted per fold on fold-train data only — no cross-fold contamination",
+    "status": "PASS"
+  },
+  "v5_synth_feature_audit": {
+    "synth_feature_audit": "completed",
+    "pearson_r_contemp": 0.9999999999999996,
+    "p_contemp": 0.0,
+    "pearson_r_prospective": 0.9664673153433325,
+    "p_prospective": 0.0,
+    "pearson_r_lag": 0.9664673153433325,
+    "p_lag": 0.0,
+    "leakage_suspected_contemporaneous": true,
+    "prospective_leakage_suspected": true,
+    "verdict": "LEAKAGE_SUSPECTED — region_yield_synth is near-perfectly correlated with yield_t. Consider removing or replacing with a lagged version.",
+    "recommendation": "Replace region_yield_synth with its lagged value (yield_synth_{t-1}) to ensure it is strictly informative without being leaky."
+  },
+  "summary": {
+    "all_checks_passed": false,
+    "total_violations": 1722,
+    "generated_at": "2026-04-05T22:02:43+00:00"
+  }
+}

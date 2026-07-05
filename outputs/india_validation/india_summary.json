@@ -1,0 +1,30 @@
+{
+  "dataset": "India Crop Yield (synthetic, non-linear relationships)",
+  "n_states": 32,
+  "n_years": 27,
+  "n_train": 704,
+  "n_val": 160,
+  "features": [
+    "rainfall_mm",
+    "temperature_c",
+    "fertilizer_n",
+    "ndvi",
+    "irrigation_ratio",
+    "soil_organic_c",
+    "pest_pressure"
+  ],
+  "XGBoost_tuned": {
+    "model": "XGBoost_tuned",
+    "MAE": 0.7531,
+    "RMSE": 1.0177,
+    "R2": 0.7209
+  },
+  "Hybrid_Stacking": {
+    "model": "Optimized_Hybrid_Stacking",
+    "MAE": 0.682,
+    "RMSE": 0.976,
+    "R2": 0.7433
+  },
+  "hybrid_beats_xgb": true,
+  "delta_R2": 0.0224
+}
