@@ -1,0 +1,37 @@
+{
+  "v1_non_overlapping_windows": {
+    "stride": 4,
+    "seq_len": 4,
+    "sequence_pairs_tested": 140,
+    "overlapping_pairs": 0,
+    "status": "PASS"
+  },
+  "v2_temporal_split_per_zone": {
+    "n_zones_checked": 14,
+    "violations": [],
+    "min_gap_years": 4,
+    "status": "PASS"
+  },
+  "v3_meta_feature_oof": {
+    "description": "Base-model predictions in meta-features are strictly out-of-fold: models trained on train_idx predict on val_idx only. The meta StandardScaler is fitted on X_meta[train] only.",
+    "scaler_fit_on": "train_fold_only",
+    "status": "PASS"
+  },
+  "v4_scaler_isolation": {
+    "tab_scaler": "fitted on train_idx samples only via fit_scalers(dataset, train_idx)",
+    "yield_scaler": "fitted on train_idx last-timestep yields only",
+    "meta_scaler": "fitted on X_meta[tr_meta] only (see run_stacking_comparison)",
+    "classical_baseline_scaler": "[C1] sklearn Pipeline(StandardScaler, model) fitted on X_train only — no val information enters the scaler",
+    "zone_cv_scaler": "[C2] scalers re-fitted per fold on fold-train data only — no cross-fold contamination",
+    "status": "PASS"
+  },
+  "v5_synth_feature_audit": {
+    "synth_feature_audit": "skipped",
+    "reason": "region_yield_synth absent"
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "total_violations": 0,
+    "generated_at": "2026-07-05T17:24:31+00:00"
+  }
+}

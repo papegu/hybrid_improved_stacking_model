@@ -3,33 +3,33 @@
   "pipeline": "sklearn_corrected_v1",
   "leakage_fixes": [
     "yield_kg_ha",
-    "anomaly_pct",
+    "yield_t_ha",
     "yield_ma3",
     "anomaly",
-    "yield_t_ha"
+    "anomaly_pct"
   ],
   "n_train": 56,
   "n_val": 14,
   "classical": {
     "LinearRegression": {
-      "MAE": 0.2362145036458969,
-      "RMSE": 0.2691870440356784,
-      "R2": 0.6747848987579346,
-      "R2_adj": -3.2277963161468506,
+      "MAE": 0.2362145483493805,
+      "RMSE": 0.2691871409089417,
+      "R2": 0.6747846603393555,
+      "R2_adj": -3.227799415588379,
       "best_config": NaN
     },
     "Ridge": {
       "MAE": 0.2356877326965332,
-      "RMSE": 0.26963194749022656,
+      "RMSE": 0.2696319198578149,
       "R2": 0.6737090349197388,
       "R2_adj": -3.241782546043396,
       "best_config": NaN
     },
     "RandomForest": {
-      "MAE": 0.19381037037287444,
-      "RMSE": 0.2734332125918785,
-      "R2": 0.6644440286355427,
-      "R2_adj": -3.362227627737944,
+      "MAE": 0.19091692353997908,
+      "RMSE": 0.2713707472424695,
+      "R2": 0.6694870331621376,
+      "R2_adj": -3.29666856889221,
       "best_config": NaN
     },
     "GradientBoosting": {
@@ -47,19 +47,19 @@
       "best_config": NaN
     },
     "XGBoost_tuned": {
-      "MAE": 0.1825857162475586,
-      "RMSE": 0.24088469926194594,
-      "R2": 0.7395761013031006,
-      "R2_adj": -2.3855106830596924,
+      "MAE": 0.1612028330564499,
+      "RMSE": 0.22248651493119553,
+      "R2": 0.7778379917144775,
+      "R2_adj": -1.888106107711792,
       "best_config": "{'n_estimators': 300, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 1.0, 'colsample_bytree': 0.8, 'min_child_weight': 1}"
     }
   },
   "stacking": {
     "MLP_Stacking_Tuned": {
-      "MAE": 0.26157262921333313,
-      "RMSE": 0.3320944557616787,
-      "R2": 0.5050222873687744,
-      "R2_adj": -5.434710264205933,
+      "MAE": 0.26516416668891907,
+      "RMSE": 0.34233487974764454,
+      "R2": 0.4740254878997803,
+      "R2_adj": -5.8376686573028564,
       "model": "MLP_Stacking_Tuned",
       "config": "{'h1': 256, 'h2': 64, 'lr': 0.001, 'alpha': 0.01, 'epochs': 200}"
     },
@@ -71,18 +71,18 @@
       "model": "PCA_LogReg_Stacking"
     },
     "MLP_Stacking_default": {
-      "MAE": 0.39657577872276306,
-      "RMSE": 0.5100243156844745,
-      "R2": -0.16746580600738525,
-      "R2_adj": -14.177055478096008,
+      "MAE": 0.4041525423526764,
+      "RMSE": 0.5233293393108198,
+      "R2": -0.2291717529296875,
+      "R2_adj": -14.979232788085938,
       "model": "MLP_Stacking_default"
     }
   },
   "t_test": {
-    "t_stat": -1.6679208086812412,
-    "p_value": 0.11922520133930015,
+    "t_stat": -1.6840676358927087,
+    "p_value": 0.11601174554159437,
     "df": 13,
-    "mean_diff_MAE": -0.16036578161375864,
+    "mean_diff_MAE": -0.15677424839564733,
     "n_zones": 14,
     "interpretation": "MLP meilleur",
     "note": "df = n_zones - 1 (test t apparié standard, [C8])"

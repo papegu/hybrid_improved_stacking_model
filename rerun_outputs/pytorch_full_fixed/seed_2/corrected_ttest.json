@@ -1,0 +1,9 @@
+{
+  "t_stat": -0.21825879689562588,
+  "p_value": 0.8306163120213725,
+  "degrees_of_freedom": 13,
+  "mean_difference_MAE": -0.007645581449781146,
+  "n_zones": 14,
+  "interpretation": "MLP meilleur (MAE plus faible)",
+  "note": "df = n_zones \u2212 1 = 13. Convention: mean_diff = MAE_MLP \u2212 MAE_PCALogReg. Valeur n\u00e9gative \u2192 MLP produit des erreurs plus faibles."
+}

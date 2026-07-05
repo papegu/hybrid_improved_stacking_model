@@ -1,0 +1,100 @@
+{
+  "Dakar": {
+    "owner_id": "0206bcf0-1e05-415f-a3f5-da389889d212",
+    "name": "Owner-Dakar",
+    "email": "dakar@example.org",
+    "org": "OrgAgri",
+    "secret": "cf2e66c586e7ac4c00ed21289224c99028afbf174383f5159f29e87a4dc1a582"
+  },
+  "Diourbel": {
+    "owner_id": "6fb42bc4-6997-4964-8c66-bdcd198acf57",
+    "name": "Owner-Diourbel",
+    "email": "diourbel@example.org",
+    "org": "OrgAgri",
+    "secret": "3424ec582a6dbe05fc567f2b3e653016ec6f20045d29ec1f5306e94b3f58eb30"
+  },
+  "Fatick": {
+    "owner_id": "11311d14-4fca-46d6-bfa3-97112536db5e",
+    "name": "Owner-Fatick",
+    "email": "fatick@example.org",
+    "org": "OrgAgri",
+    "secret": "a16d6626ff4e51a50d1cfd7f175de55dad44bf9477bf9a4d2b1b50b26f680f1b"
+  },
+  "Kaffrine": {
+    "owner_id": "ecccda3b-25b9-4d4e-98cb-23c029bc3600",
+    "name": "Owner-Kaffrine",
+    "email": "kaffrine@example.org",
+    "org": "OrgAgri",
+    "secret": "e1a19cde9bb8ac1b5c5ac361842d5cdb0b99f27f23987980fd3daa46a344509e"
+  },
+  "Kaolack": {
+    "owner_id": "8d5784c6-e174-4ce2-86f9-ff166aead117",
+    "name": "Owner-Kaolack",
+    "email": "kaolack@example.org",
+    "org": "OrgAgri",
+    "secret": "f17d1af85a45f54d0669535262ea74b09db333438f346a9532449718410b3cfd"
+  },
+  "Kedougou": {
+    "owner_id": "a572d7fd-2a50-423a-b88b-4fd43599d80c",
+    "name": "Owner-Kedougou",
+    "email": "kedougou@example.org",
+    "org": "OrgAgri",
+    "secret": "3e6c5c6d47685756fd27c3399069ddc6c5c33f29610696bf68097647b705d133"
+  },
+  "Kolda": {
+    "owner_id": "d6160bb8-1cb0-493c-8861-d83a77d74f62",
+    "name": "Owner-Kolda",
+    "email": "kolda@example.org",
+    "org": "OrgAgri",
+    "secret": "c87a941c171ea707cbce3ed2ad62aadd25eea78a07ab75b81dd639e98109e94c"
+  },
+  "Louga": {
+    "owner_id": "7d820753-8024-47a4-8cb6-df635b5d202a",
+    "name": "Owner-Louga",
+    "email": "louga@example.org",
+    "org": "OrgAgri",
+    "secret": "d82d35e8ff480da77dd81e58e0b4e55053fd52051c2fc84b763803fdc3813d40"
+  },
+  "Matam": {
+    "owner_id": "995efcd7-7358-4029-9cc5-e628091848c1",
+    "name": "Owner-Matam",
+    "email": "matam@example.org",
+    "org": "OrgAgri",
+    "secret": "51e983156e5c8df0191e62477773661eb2d5fb5c819056eec8adee8f15d9d2d3"
+  },
+  "Saint-Louis": {
+    "owner_id": "c7041d3e-6739-4e48-afc3-fc6b22ac6318",
+    "name": "Owner-Saint-Louis",
+    "email": "saint-louis@example.org",
+    "org": "OrgAgri",
+    "secret": "c4e4510b12be742037048533bfa8da13eaa5627ee63fc11018beb3a94bd5e274"
+  },
+  "Sedhiou": {
+    "owner_id": "a36a8441-d987-4593-8030-86f0f13b7d09",
+    "name": "Owner-Sedhiou",
+    "email": "sedhiou@example.org",
+    "org": "OrgAgri",
+    "secret": "500947766593f9c94b19516d6abebcb05eb234e46b4c5559fa24b9b041ab1c51"
+  },
+  "Tambacounda": {
+    "owner_id": "8533647e-f607-43cd-9629-44f380ca9aa6",
+    "name": "Owner-Tambacounda",
+    "email": "tambacounda@example.org",
+    "org": "OrgAgri",
+    "secret": "7f88cab0cc0e67f5b03810bd41287c918c74f29aecbd45cdcf3f00c7a248ce26"
+  },
+  "Thies": {
+    "owner_id": "a8ae9f39-76d7-4411-abf9-30fc6184e1d5",
+    "name": "Owner-Thies",
+    "email": "thies@example.org",
+    "org": "OrgAgri",
+    "secret": "bdfcafb7c1f03dd9e56bee90b4f9983362afee800ae391ad010f73291b6872f0"
+  },
+  "Ziguinchor": {
+    "owner_id": "8ebe29d4-ecdf-4e6a-8165-6013f5af80e3",
+    "name": "Owner-Ziguinchor",
+    "email": "ziguinchor@example.org",
+    "org": "OrgAgri",
+    "secret": "6344479a7aae22a9b0ba8af6e26222d618d5fa900f78036729e5acf8a78c601e"
+  }
+}

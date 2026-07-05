@@ -1,0 +1,102 @@
+{
+  "complete_dataset": {
+    "path": "C:\\Users\\HP\\Desktop\\Mes Codes Recherche\\article12publie\\processed\\complete_dataset.csv",
+    "shape": [
+      294,
+      44
+    ],
+    "columns": [
+      "region",
+      "year",
+      "ndvi_mean_x",
+      "ndvi_max_x",
+      "ndvi_min_x",
+      "ndvi_std_x",
+      "evi_mean",
+      "evi_max",
+      "evi_min",
+      "evi_std",
+      "savi_mean",
+      "savi_max",
+      "savi_min",
+      "savi_std",
+      "ndwi_mean",
+      "ndwi_max",
+      "ndwi_min",
+      "ndwi_std",
+      "ndvi_max_y",
+      "ndvi_mean_y",
+      "ndvi_min_y",
+      "ndvi_std_y",
+      "ndvi_integral",
+      "ndvi_amplitude",
+      "image_count",
+      "region_id",
+      "yield_kg_ha",
+      "yield_t_ha",
+      "baseline_yield",
+      "anomaly",
+      "anomaly_pct",
+      "rainfall_mm",
+      "temp_celsius",
+      "drought_indicator",
+      "good_year_indicator",
+      "latitude",
+      "longitude",
+      "year_normalized",
+      "ndvi_evi_ratio",
+      "ndvi_savi_ratio",
+      "yield_lag1",
+      "yield_lag2",
+      "yield_ma3",
+      "ndvi_trend"
+    ]
+  },
+  "national_synth": {
+    "path": "C:\\Users\\HP\\Desktop\\Mes Codes Recherche\\article12publie\\synthetic\\senegal_mil_yields_2000_2020.csv",
+    "shape": [
+      294,
+      14
+    ],
+    "columns": [
+      "region_id",
+      "region",
+      "year",
+      "yield_kg_ha",
+      "yield_t_ha",
+      "baseline_yield",
+      "anomaly",
+      "anomaly_pct",
+      "rainfall_mm",
+      "temp_celsius",
+      "drought_indicator",
+      "good_year_indicator",
+      "latitude",
+      "longitude"
+    ]
+  },
+  "regional_csv_count": 14,
+  "first_regional_csv": {
+    "path": "C:\\Users\\HP\\Desktop\\Mes Codes Recherche\\article12publie\\synthetic\\by_region\\dakar_yields.csv",
+    "shape": [
+      21,
+      14
+    ],
+    "columns": [
+      "region_id",
+      "region",
+      "year",
+      "yield_kg_ha",
+      "yield_t_ha",
+      "baseline_yield",
+      "anomaly",
+      "anomaly_pct",
+      "rainfall_mm",
+      "temp_celsius",
+      "drought_indicator",
+      "good_year_indicator",
+      "latitude",
+      "longitude"
+    ]
+  }
+}

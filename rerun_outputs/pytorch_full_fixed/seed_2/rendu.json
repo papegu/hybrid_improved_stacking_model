@@ -1,0 +1,183 @@
+{
+  "seed": 2,
+  "pipeline_version": "v3_corrected",
+  "corrections_applied": [
+    "C1_sklearn_pipeline_no_leakage",
+    "C2_cv_scalers_per_fold",
+    "C3_meta_scaler_train_only",
+    "C4_ablation_4conditions",
+    "C5_xgboost_random_search",
+    "C6_synth_feature_audit",
+    "C7_bland_altman_explicit_convention",
+    "C8_df_n_zones_minus_1",
+    "C9_fedformer_full_comparison",
+    "C10_leakage_audit_5vectors"
+  ],
+  "args": {
+    "out_patches": "rerun_outputs/pytorch_full_fixed",
+    "yields_csv": "processed/complete_dataset.csv",
+    "synthetic_by_region_dir": "synthetic/by_region",
+    "synthetic_total_csv": "synthetic/senegal_mil_yields_2000_2020.csv",
+    "epochs": 10,
+    "batch_size": 32,
+    "lr": 0.0003,
+    "d_model": 128,
+    "seq_len": 4,
+    "dropout": 0.5,
+    "temporal_layers": 1,
+    "weight_decay": 0.0005,
+    "run_ablation": true,
+    "run_tuning": true,
+    "tuning_trials": 10,
+    "run_pruning": false,
+    "run_dyn_cv": true,
+    "dyn_cv_folds": 5,
+    "dyn_cv_epochs": 20,
+    "device": "auto",
+    "explain": true,
+    "n_seeds": 3,
+    "timesnet_top_k": 3,
+    "timesnet_channels": 64,
+    "fedformer_modes": 0,
+    "timemixer_scales": 2,
+    "stacking_mode": "both",
+    "tune_xgboost": true
+  },
+  "dataset": {
+    "n_samples": 70,
+    "n_features": 44,
+    "seq_len": 4,
+    "n_zones": 14,
+    "years": [
+      2000,
+      2020
+    ]
+  },
+  "leakage_audit": {
+    "v1_non_overlapping_windows": {
+      "stride": 4,
+      "seq_len": 4,
+      "sequence_pairs_tested": 140,
+      "overlapping_pairs": 0,
+      "status": "PASS"
+    },
+    "v2_temporal_split_per_zone": {
+      "n_zones_checked": 14,
+      "violations": [],
+      "min_gap_years": 4,
+      "status": "PASS"
+    },
+    "v3_meta_feature_oof": {
+      "description": "Base-model predictions in meta-features are strictly out-of-fold: models trained on train_idx predict on val_idx only. The meta StandardScaler is fitted on X_meta[train] only.",
+      "scaler_fit_on": "train_fold_only",
+      "status": "PASS"
+    },
+    "v4_scaler_isolation": {
+      "tab_scaler": "fitted on train_idx samples only via fit_scalers(dataset, train_idx)",
+      "yield_scaler": "fitted on train_idx last-timestep yields only",
+      "meta_scaler": "fitted on X_meta[tr_meta] only (see run_stacking_comparison)",
+      "classical_baseline_scaler": "[C1] sklearn Pipeline(StandardScaler, model) fitted on X_train only — no val information enters the scaler",
+      "zone_cv_scaler": "[C2] scalers re-fitted per fold on fold-train data only — no cross-fold contamination",
+      "status": "PASS"
+    },
+    "v5_synth_feature_audit": {
+      "synth_feature_audit": "skipped",
+      "reason": "region_yield_synth absent"
+    },
+    "summary": {
+      "all_checks_passed": true,
+      "total_violations": 0,
+      "generated_at": "2026-07-05T17:24:31+00:00"
+    }
+  },
+  "synth_feature_audit": {
+    "synth_feature_audit": "skipped",
+    "reason": "region_yield_synth absent"
+  },
+  "base_models": {
+    "TimesNet": {
+      "MAE": 0.4658389607928402,
+      "RMSE": 0.5118556420166931,
+      "R2": -6.037797611237209,
+      "R2_adjusted": -90.49136894608371
+    },
+    "FEDformerLite": {
+      "MAE": 0.990868113988423,
+      "RMSE": 1.0074795892080506,
+      "R2": -26.265552145514327,
+      "R2_adjusted": -353.45217789168623
+    },
+    "TimeMixer": {
+      "MAE": 0.8875769001841579,
+      "RMSE": 0.9125111984290014,
+      "R2": -21.367538305297824,
+      "R2_adjusted": -289.7779979688717
+    }
+  },
+  "classical_baselines": {
+    "LinearRegression": {
+      "MAE": 0.18888606343950545,
+      "RMSE": 0.2326143340941865,
+      "R2": -0.4534987211038297,
+      "R2_adjusted": -17.895483374349787,
+      "protocol": "sklearn_pipeline_no_leakage",
+      "best_config": NaN
+    },
+    "Ridge": {
+      "MAE": 0.1370113492012024,
+      "RMSE": 0.1843649942725006,
+      "R2": 0.08694143221040396,
+      "R2_adjusted": -10.869761381264748,
+      "protocol": "sklearn_pipeline_no_leakage",
+      "best_config": NaN
+    },
+    "RandomForest": {
+      "MAE": 0.1569316246679851,
+      "RMSE": 0.18029013882551254,
+      "R2": 0.12685644253539452,
+      "R2_adjusted": -10.350866247039871,
+      "protocol": "sklearn_pipeline_no_leakage",
+      "best_config": NaN
+    },
+    "XGBoost_default": {
+      "MAE": 0.1535289032118661,
+      "RMSE": 0.18737542693449183,
+      "R2": 0.05687994851413991,
+      "R2_adjusted": -11.260560669316181,
+      "protocol": "sklearn_pipeline_no_leakage",
+      "best_config": NaN
+    },
+    "XGBoost_tuned": {
+      "MAE": 0.1517682671546936,
+      "RMSE": 0.17673114375969703,
+      "R2": 0.16098855746732976,
+      "R2_adjusted": -9.907148752924712,
+      "protocol": "random_search_train_only",
+      "best_config": "{'n_estimators': 300, 'max_depth': 4, 'learning_rate': 0.1, 'subsample': 0.8, 'colsample_bytree': 0.6, 'min_child_weight': 5}"
+    }
+  },
+  "stacking": {
+    "MLP_Stacking": {
+      "MAE": 0.40551584533282686,
+      "RMSE": 0.4690086635703214,
+      "R2": 0.012756802255225241,
+      "model": "MLP_Stacking"
+    },
+    "PCA_LogReg_Stacking": {
+      "MAE": 0.42193838953971863,
+      "RMSE": 0.5010866999025839,
+      "R2": -0.12690724518760277,
+      "model": "PCA_LogReg_Stacking"
+    },
+    "MLP_Stacking_Tuned": {
+      "MAE": 0.41429280808993746,
+      "RMSE": 0.47908500109878205,
+      "R2": -0.030119405940509214,
+      "hidden_mult": 2,
+      "dropout": 0.2,
+      "lr": 0.001,
+      "weight_decay": 0.0005,
+      "epochs": 50
+    }
+  }
+}

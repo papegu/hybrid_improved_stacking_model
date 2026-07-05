@@ -1,0 +1,13 @@
+{
+  "synth_feature_audit": "completed",
+  "pearson_r_contemp": 0.9999999999999996,
+  "p_contemp": 0.0,
+  "pearson_r_prospective": 0.9664673153433325,
+  "p_prospective": 0.0,
+  "pearson_r_lag": 0.9664673153433325,
+  "p_lag": 0.0,
+  "leakage_suspected_contemporaneous": true,
+  "prospective_leakage_suspected": true,
+  "verdict": "LEAKAGE_SUSPECTED \u2014 region_yield_synth is near-perfectly correlated with yield_t. Consider removing or replacing with a lagged version.",
+  "recommendation": "Replace region_yield_synth with its lagged value (yield_synth_{t-1}) to ensure it is strictly informative without being leaky."
+}
