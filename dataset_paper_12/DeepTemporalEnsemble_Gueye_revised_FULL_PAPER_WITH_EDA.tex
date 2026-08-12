@@ -2178,6 +2178,47 @@ $R^2 = 0.821$; corrected MLP stacking $R^2 = 0.504$) is identical whether or not
 certification step is executed, confirmed by running the full pipeline with and without
 the certification step. The provenance layer contributes exclusively to data
 transparency and stakeholder trust.
+
+%% ═══════════════════════════════════════════════════════════════════════════
+\section*{Acknowledgments}
+%% ═════════════════════════════════════════════════════════════════════════════
+
+The authors gratefully acknowledge \textbf{Alioune Diop University, Bambey, Senegal},
+for providing institutional support, computational resources, and the collaborative
+research environment that made this work possible.
+
+\textbf{Funding Statement:} This research received no specific grant or financial support
+from any public, commercial, or not-for-profit funding agency.
+
+%% ═══════════════════════════════════════════════════════════════════════════
+\section*{Data and Code Availability}
+%% ═════════════════════════════════════════════════════════════════════════════
+
+All code, experimental configurations, results, and documentation are publicly available
+on GitHub at:
+
+\medskip
+\noindent
+\url{https://github.com/papegu/hybrid_improved_stacking_model}
+
+\medskip
+
+\noindent
+The repository includes:
+\begin{itemize}
+  \item Complete Python implementation of all seven reviewer experiments (R2--R8)
+  \item All experimental results (CSV tables and PNG figures)
+  \item The corrected Senegal millet yield dataset (14 zones, 21 years)
+  \item The calibrated synthetic India crop yield dataset (32 states, 27 years)
+  \item Reproducibility configuration (global seed = 42, random seeds = [0, 1, 2])
+  \item Full manuscript LaTeX source code
+  \item Submission guidelines and reproducibility documentation
+\end{itemize}
+
+The code is released under the MIT License and reproduces all results in approximately
+2--3 minutes on a standard multi-core CPU. The datasets may be used freely for
+academic research and education purposes with appropriate citation.
+
 \bibliographystyle{tfnlm}
 \bibliography{text_francis2avrilfinale}
 \end{document}
