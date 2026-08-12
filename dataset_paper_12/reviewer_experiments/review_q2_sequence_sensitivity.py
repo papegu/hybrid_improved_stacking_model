@@ -6,7 +6,7 @@ import seaborn as sns
 from sklearn.metrics import r2_score, mean_absolute_error, mean_squared_error
 from sklearn.linear_model import LinearRegression
 
-from dataset_paper_12.reviewer_experiments.common import (
+from common import (
     ensure_output_dir, soft_message, load_real_senegal, infer_columns
 )
 

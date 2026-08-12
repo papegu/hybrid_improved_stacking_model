@@ -3,7 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-from dataset_paper_12.reviewer_experiments.common import ensure_output_dir, soft_message, load_india_pair
+from common import ensure_output_dir, soft_message, load_india_pair
 
 def main():
     out = ensure_output_dir()

@@ -8,6 +8,7 @@ import json
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.linear_model import LinearRegression
 
+<<<<<<< Updated upstream
 from dataset_paper_12.reviewer_experiments.common import (
     ensure_output_dir,
     soft_message,
@@ -18,6 +19,55 @@ from dataset_paper_12.reviewer_experiments.common import (
     scan_sklearn_outputs,
     ROOT,
 )
+=======
+from common import (ensure_output_dir, soft_message, load_real_senegal, infer_columns, ROOT)
+
+
+def load_first_existing_csv(candidates):
+    for c in candidates:
+        p = Path(c)
+        if p.exists():
+            try:
+                df = pd.read_csv(p)
+                soft_message(f"Loaded existing results CSV: {p} shape={df.shape}")
+                return p, df
+            except Exception as e:
+                soft_message(f"Could not read {p}: {e}")
+    return None, None
+
+def load_first_existing_json(candidates):
+    for c in candidates:
+        p = Path(c)
+        if p.exists():
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+                soft_message(f"Loaded existing results JSON: {p}")
+                return p, data
+            except Exception as e:
+                soft_message(f"Could not read {p}: {e}")
+    return None, None
+
+def scan_sklearn_outputs():
+    SK_OUT = ROOT / "outputs" / "sklearn_corrected"
+    found = {
+        "base_dir_exists": SK_OUT.exists(),
+        "csv_files": [],
+        "json_files": [],
+        "png_files": [],
+    }
+    if not SK_OUT.exists():
+        return found
+
+    for p in SK_OUT.rglob("*"):
+        if p.is_file():
+            if p.suffix.lower() == ".csv":
+                found["csv_files"].append(str(p))
+            elif p.suffix.lower() == ".json":
+                found["json_files"].append(str(p))
+            elif p.suffix.lower() == ".png":
+                found["png_files"].append(str(p))
+    return found
+>>>>>>> Stashed changes
 
 def _safe_rmse(y_true, y_pred):
     return float(np.sqrt(mean_squared_error(y_true, y_pred)))
@@ -250,3 +300,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+<<<<<<< Updated upstream
+=======
+
+
+>>>>>>> Stashed changes

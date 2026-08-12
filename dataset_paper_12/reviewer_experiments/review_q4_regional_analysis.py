@@ -3,7 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-from dataset_paper_12.reviewer_experiments.common import (
+from common import (
     ensure_output_dir, soft_message, load_real_senegal,
     SYNTH_BY_REGION, infer_columns
 )

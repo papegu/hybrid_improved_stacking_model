@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from dataset_paper_12.reviewer_experiments.common import ensure_output_dir, soft_message
+from common import ensure_output_dir, soft_message
 
 def main():
     out = ensure_output_dir()

@@ -21,7 +21,7 @@ def main():
     for script in SCRIPTS:
         script_path = here / script
         print(f"[runner] Running {script_path.name}")
-        result = subprocess.run([python, str(script_path)], cwd=str(here.parent.parent))
+        result = subprocess.run([python, str(script_path)], cwd=str(here))
         if result.returncode != 0:
             print(f"[runner] WARNING: {script} exited with code {result.returncode}")
         else:
