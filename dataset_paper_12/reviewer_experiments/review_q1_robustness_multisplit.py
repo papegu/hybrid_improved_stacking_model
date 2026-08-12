@@ -3,51 +3,130 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
+import json
 
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.linear_model import LinearRegression
 
 from dataset_paper_12.reviewer_experiments.common import (
-    ensure_output_dir, soft_message, load_real_senegal, infer_columns,
-    load_first_existing_csv, ROOT
+    ensure_output_dir,
+    soft_message,
+    load_real_senegal,
+    infer_columns,
+    load_first_existing_csv,
+    load_first_existing_json,
+    scan_sklearn_outputs,
+    ROOT,
 )
 
 def _safe_rmse(y_true, y_pred):
     return float(np.sqrt(mean_squared_error(y_true, y_pred)))
 
-def _try_real_result_table():
-    candidates = [
+def _candidate_csvs():
+    scan = scan_sklearn_outputs()
+    discovered = [Path(p) for p in scan.get("csv_files", [])]
+
+    preferred = [
         ROOT / "outputs" / "sklearn_corrected" / "aggregated_results.csv",
         ROOT / "dataset_paper_12" / "aggregated_results.csv",
         ROOT / "outputs" / "sklearn_corrected" / "results.csv",
         ROOT / "outputs" / "sklearn_corrected" / "metrics.csv",
+        ROOT / "outputs" / "sklearn_corrected" / "seed_0" / "aggregated_results.csv",
     ]
-    path, df = load_first_existing_csv(candidates)
-    if df is None:
-        return None, None
 
+    merged = []
+    seen = set()
+    for p in preferred + discovered:
+        p = Path(p)
+        if p not in seen:
+            merged.append(p)
+            seen.add(p)
+    return merged
+
+def _candidate_jsons():
+    scan = scan_sklearn_outputs()
+    discovered = [Path(p) for p in scan.get("json_files", [])]
+
+    preferred = [
+        ROOT / "outputs" / "sklearn_corrected" / "aggregated_metrics.json",
+        ROOT / "dataset_paper_12" / "aggregated_metrics.json",
+        ROOT / "outputs" / "sklearn_corrected" / "metrics.json",
+    ]
+
+    merged = []
+    seen = set()
+    for p in preferred + discovered:
+        p = Path(p)
+        if p not in seen:
+            merged.append(p)
+            seen.add(p)
+    return merged
+
+def _normalize_existing_csv(df):
     cols_lower = {c.lower(): c for c in df.columns}
-    required_any = ["model", "r2", "mae", "rmse"]
-    if not any(k in cols_lower for k in required_any):
-        return None, None
-    return path, df
 
-def _build_summary_from_existing(df):
-    cols_lower = {c.lower(): c for c in df.columns}
-    model_col = cols_lower.get("model")
-    r2_col = cols_lower.get("r2")
-    mae_col = cols_lower.get("mae")
-    rmse_col = cols_lower.get("rmse")
-
-    if model_col and r2_col and mae_col and rmse_col:
-        out_df = df[[model_col, mae_col, rmse_col, r2_col]].copy()
+    if all(k in cols_lower for k in ["model", "mae", "rmse", "r2"]):
+        out_df = df[[cols_lower["model"], cols_lower["mae"], cols_lower["rmse"], cols_lower["r2"]]].copy()
         out_df.columns = ["model", "MAE", "RMSE", "R2"]
 
-        if "seed" not in out_df.columns and "repeat" not in out_df.columns:
-            out_df["repeat"] = np.arange(len(out_df))
+        if "repeat" not in out_df.columns:
+            if "seed" in cols_lower:
+                out_df["repeat"] = df[cols_lower["seed"]].values
+            else:
+                out_df["repeat"] = np.arange(len(out_df))
+        return out_df
 
-        summary = out_df.groupby("model")[["MAE", "RMSE", "R2"]].agg(["mean", "std", "median", "min", "max"])
-        return out_df, summary
+    # handle tables where models are rows and metrics are columns already
+    possible_metric_cols = [c for c in df.columns if c.lower() in {"mae", "rmse", "r2"}]
+    if "model" in cols_lower and len(possible_metric_cols) >= 3:
+        keep = [cols_lower["model"]] + possible_metric_cols
+        out_df = df[keep].copy()
+        rename = {cols_lower["model"]: "model"}
+        for c in possible_metric_cols:
+            rename[c] = c.upper() if c.lower() != "r2" else "R2"
+        out_df = out_df.rename(columns=rename)
+        if "repeat" not in out_df.columns:
+            out_df["repeat"] = np.arange(len(out_df))
+        return out_df
+
+    return None
+
+def _normalize_existing_json(data):
+    # expected flexible format: {"ModelName": {"MAE": ..., "RMSE": ..., "R2": ...}, ...}
+    rows = []
+    if isinstance(data, dict):
+        for model_name, payload in data.items():
+            if isinstance(payload, dict):
+                keys = {k.lower(): k for k in payload.keys()}
+                if all(k in keys for k in ["mae", "rmse", "r2"]):
+                    rows.append({
+                        "model": model_name,
+                        "MAE": payload[keys["mae"]],
+                        "RMSE": payload[keys["rmse"]],
+                        "R2": payload[keys["r2"]],
+                    })
+
+    if rows:
+        out_df = pd.DataFrame(rows)
+        out_df["repeat"] = np.arange(len(out_df))
+        return out_df
+    return None
+
+def _try_existing_results():
+    csv_path, csv_df = load_first_existing_csv(_candidate_csvs())
+    if csv_df is not None:
+        norm = _normalize_existing_csv(csv_df)
+        if norm is not None and not norm.empty:
+            soft_message(f"Using existing CSV results from {csv_path}")
+            return csv_path, norm
+
+    json_path, json_data = load_first_existing_json(_candidate_jsons())
+    if json_data is not None:
+        norm = _normalize_existing_json(json_data)
+        if norm is not None and not norm.empty:
+            soft_message(f"Using existing JSON results from {json_path}")
+            return json_path, norm
+
     return None, None
 
 def _fallback_from_complete_dataset():
@@ -80,11 +159,13 @@ def _fallback_from_complete_dataset():
             continue
 
         y_true = test_df[target_col].values
-
-        grp_mean = train_df.groupby(group_col)[target_col].mean().to_dict() if group_col else {}
         global_mean = float(train_df[target_col].mean())
 
-        hist_pred = test_df[group_col].map(grp_mean).fillna(global_mean).values if group_col else np.full(len(test_df), global_mean)
+        if group_col:
+            grp_mean = train_df.groupby(group_col)[target_col].mean().to_dict()
+            hist_pred = test_df[group_col].map(grp_mean).fillna(global_mean).values
+        else:
+            hist_pred = np.full(len(test_df), global_mean)
 
         lr = LinearRegression().fit(train_df[[year_col]], train_df[target_col])
         lr_pred = lr.predict(test_df[[year_col]])
@@ -100,39 +181,53 @@ def _fallback_from_complete_dataset():
         }.items():
             rows.append({
                 "repeat": rep,
+                "train_years": ",".join(map(str, train_years)),
+                "test_years": ",".join(map(str, test_years)),
                 "model": name,
                 "MAE": mean_absolute_error(y_true, pred),
                 "RMSE": _safe_rmse(y_true, pred),
                 "R2": r2_score(y_true, pred),
+                "source_mode": "fallback_complete_dataset",
             })
 
     res = pd.DataFrame(rows)
-    summary = res.groupby("model")[["MAE", "RMSE", "R2"]].agg(["mean", "std", "median", "min", "max"])
-    return res, summary
+    return res
 
 def main():
     out = ensure_output_dir()
 
-    path, existing = _try_real_result_table()
+    path, existing = _try_existing_results()
     if existing is not None:
-        res, summary = _build_summary_from_existing(existing)
-        if res is not None:
-            res.to_csv(out / "robustness_results.csv", index=False)
-            summary.to_csv(out / "robustness_summary.csv")
+        existing = existing.copy()
+        if "source_mode" not in existing.columns:
+            existing["source_mode"] = f"existing_results::{Path(path).name}"
 
-            plt.figure(figsize=(10, 6))
-            sns.boxplot(data=res, x="model", y="R2")
-            plt.xticks(rotation=30, ha="right")
-            plt.title(f"Robustness summary from existing sklearn outputs\n{Path(path).name}")
-            plt.tight_layout()
-            plt.savefig(out / "robustness_boxplot.png", dpi=300)
-            plt.close()
+        existing.to_csv(out / "robustness_results.csv", index=False)
+        summary = existing.groupby("model")[["MAE", "RMSE", "R2"]].agg(["mean", "std", "median", "min", "max"])
+        summary.to_csv(out / "robustness_summary.csv")
 
-            soft_message(f"Q1 used existing sklearn results from {path}")
-            return
+        plt.figure(figsize=(10, 6))
+        sns.boxplot(data=existing, x="model", y="R2")
+        plt.xticks(rotation=30, ha="right")
+        plt.title(f"Robustness summary from existing sklearn outputs\n{Path(path).name}")
+        plt.tight_layout()
+        plt.savefig(out / "robustness_boxplot.png", dpi=300)
+        plt.close()
 
-    res, summary = _fallback_from_complete_dataset()
+        manifest = pd.DataFrame([{
+            "analysis": "Q1 robustness",
+            "mode": "existing_results",
+            "source_path": str(path),
+            "n_rows_used": len(existing),
+        }])
+        manifest.to_csv(out / "robustness_manifest.csv", index=False)
+
+        soft_message(f"Saved Q1 outputs using existing results from {path}")
+        return
+
+    res = _fallback_from_complete_dataset()
     res.to_csv(out / "robustness_results.csv", index=False)
+    summary = res.groupby("model")[["MAE", "RMSE", "R2"]].agg(["mean", "std", "median", "min", "max"])
     summary.to_csv(out / "robustness_summary.csv")
 
     plt.figure(figsize=(10, 6))
@@ -143,7 +238,15 @@ def main():
     plt.savefig(out / "robustness_boxplot.png", dpi=300)
     plt.close()
 
-    soft_message("Q1 fallback used processed/complete_dataset.csv")
+    manifest = pd.DataFrame([{
+        "analysis": "Q1 robustness",
+        "mode": "fallback_complete_dataset",
+        "source_path": "processed/complete_dataset.csv",
+        "n_rows_used": len(res),
+    }])
+    manifest.to_csv(out / "robustness_manifest.csv", index=False)
+
+    soft_message("Saved Q1 outputs using fallback from processed/complete_dataset.csv")
 
 if __name__ == "__main__":
     main()
