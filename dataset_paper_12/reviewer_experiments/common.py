@@ -1,6 +1,6 @@
 from pathlib import Path
-import warnings
 import pandas as pd
+import json
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE_DIR = ROOT / "dataset_paper_12"
@@ -13,6 +13,9 @@ SYNTH_BY_REGION = ROOT / "synthetic" / "by_region"
 INDIA_REAL = ROOT / "dataset_paper_12" / "data" / "india_crop_yield.csv"
 INDIA_SYNTH = ROOT / "dataset_paper_12" / "data" / "india_crop_yield_synthetic.csv"
 
+SK_OUT = ROOT / "outputs" / "sklearn_corrected"
+INDIA_OUT = ROOT / "outputs" / "india_validation"
+
 def ensure_output_dir():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     return OUTPUT_DIR
@@ -20,17 +23,14 @@ def ensure_output_dir():
 def soft_message(msg: str):
     print(f"[reviewer-experiments] {msg}")
 
-def warn_missing_input(name: str, expected_hint: str):
-    warnings.warn(
-        f"Input '{name}' not found. Using simulated placeholder data for now. "
-        f"Expected: {expected_hint}"
+def warn_missing_input(name: str, expected_hint: str, hard_fail: bool = False):
+    msg = (
+        f"Input '{name}' not found. "
+        f"Expected location: {expected_hint}"
     )
-
-def find_existing(candidates):
-    for p in candidates:
-        if p.exists():
-            return p
-    return None
+    if hard_fail:
+        raise FileNotFoundError(msg)
+    print(f"[reviewer-experiments][WARNING] {msg}")
 
 def load_real_senegal():
     if REAL_DATA.exists():
@@ -51,14 +51,17 @@ def load_synth_senegal():
 def load_india_pair():
     real_df = pd.read_csv(INDIA_REAL) if INDIA_REAL.exists() else None
     synth_df = pd.read_csv(INDIA_SYNTH) if INDIA_SYNTH.exists() else None
+
     if real_df is not None:
         soft_message(f"Loaded India real data: {INDIA_REAL} shape={real_df.shape}")
     else:
         warn_missing_input("dataset_paper_12/data/india_crop_yield.csv", str(INDIA_REAL))
+
     if synth_df is not None:
         soft_message(f"Loaded India synthetic data: {INDIA_SYNTH} shape={synth_df.shape}")
     else:
         warn_missing_input("dataset_paper_12/data/india_crop_yield_synthetic.csv", str(INDIA_SYNTH))
+
     return real_df, synth_df
 
 def infer_columns(df):
@@ -66,13 +69,7 @@ def infer_columns(df):
         return {}
 
     cols = {c.lower(): c for c in df.columns}
-
-    result = {
-        "zone": None,
-        "region": None,
-        "year": None,
-        "target": None,
-    }
+    result = {"zone": None, "region": None, "year": None, "target": None}
 
     for candidate in ["zone", "zones", "district", "area"]:
         if candidate in cols:
@@ -95,3 +92,47 @@ def infer_columns(df):
             break
 
     return result
+
+def scan_sklearn_outputs():
+    found = {
+        "base_dir_exists": SK_OUT.exists(),
+        "csv_files": [],
+        "json_files": [],
+        "png_files": [],
+    }
+    if not SK_OUT.exists():
+        return found
+
+    for p in SK_OUT.rglob("*"):
+        if p.is_file():
+            if p.suffix.lower() == ".csv":
+                found["csv_files"].append(str(p))
+            elif p.suffix.lower() == ".json":
+                found["json_files"].append(str(p))
+            elif p.suffix.lower() == ".png":
+                found["png_files"].append(str(p))
+    return found
+
+def load_first_existing_csv(candidates):
+    for c in candidates:
+        p = Path(c)
+        if p.exists():
+            try:
+                df = pd.read_csv(p)
+                soft_message(f"Loaded existing results CSV: {p} shape={df.shape}")
+                return p, df
+            except Exception as e:
+                soft_message(f"Could not read {p}: {e}")
+    return None, None
+
+def load_first_existing_json(candidates):
+    for c in candidates:
+        p = Path(c)
+        if p.exists():
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+                soft_message(f"Loaded existing results JSON: {p}")
+                return p, data
+            except Exception as e:
+                soft_message(f"Could not read {p}: {e}")
+    return None, None
