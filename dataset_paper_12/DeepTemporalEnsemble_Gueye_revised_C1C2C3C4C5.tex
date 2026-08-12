@@ -219,4 +219,136 @@ Adrien Basse\textsuperscript{a}
 
 \rev{This revised study shows that the most important scientific contribution is methodological honesty. After auditing and correcting target leakage, the real Senegal millet yield benchmark favors XGBoost rather than the proposed temporal stacking model. The strongest corrected result is obtained by XGBoost ($R^2 = 0.821$), while the tuned MLP stacking model remains substantially weaker on the real data ($R^2 = 0.504$). However, under richer nonlinear synthetic conditions inspired by India data, the optimized hybrid stack recovers an advantage over tuned XGBoost. The revised conclusion is therefore balanced: honest tabular baselines should dominate the interpretation of the Senegal benchmark, whereas hybrid stacking remains a conditional research direction rather than the principal operational recommendation.}
 
+
+%% ============================================================
+%% REVISION TODO – Reviewer-Response Additions
+%% ============================================================
+%% The blocks below mark where new material should be inserted
+%% AFTER running the reviewer-response experiment scripts in
+%%   dataset_paper_12/reviewer_experiments/
+%% and generating outputs in
+%%   dataset_paper_12/review_outputs/
+%%
+%% Command to generate all outputs:
+%%   python dataset_paper_12/run_all_reviewer_experiments.py
+%%
+%% Do NOT invent numerical results here.
+%% Replace each TODO block with real numbers once scripts have run.
+%% ============================================================
+
+\section*{Supplementary: Reviewer-Response Experiments}
+\label{sec:reviewer_experiments}
+
+%% ---- R1: Repeated-split robustness -------------------------
+\subsection*{R1. Robustness Across Repeated Grouped Temporal Splits}
+%% TODO: Insert Table R1 (robustness_summary.csv) and Figure R1 (robustness_boxplot.png)
+%% Replace the placeholder lines below with real numbers after running Q1.
+\rev{%
+  [PLACEHOLDER – Table R1: Mean $\pm$ std of R², MAE, RMSE across 30 repeated
+  leakage-aware evaluations.  To be filled after running
+  \texttt{q1\_robustness\_multisplit.py}.]
+}
+
+%% \begin{figure}[htbp]
+%%   \centering
+%%   \includegraphics[width=\linewidth]{review_outputs/robustness_boxplot.png}
+%%   \caption{R² distribution across 30 repeated leakage-aware evaluations.}
+%%   \label{fig:robustness_boxplot}
+%% \end{figure}
+
+%% ---- R2: Sequence length / stride sensitivity ---------------
+\subsection*{R2. Sensitivity to Sequence Length $T$ and Stride}
+%% TODO: Insert Figure R2 (sequence_sensitivity_heatmap.png) and discussion.
+\rev{%
+  [PLACEHOLDER – Figure R2: Heatmap of mean XGBoost R² for $T \in \{3,4,5,6\}$
+  and stride $\in \{1,2,3,4\}$.  To be filled after running
+  \texttt{q2\_sequence\_sensitivity.py}.]
+}
+
+%% \begin{figure}[htbp]
+%%   \centering
+%%   \includegraphics[width=0.8\linewidth]{review_outputs/sequence_sensitivity_heatmap.png}
+%%   \caption{Mean XGBoost R² as a function of sequence length $T$ and stride.}
+%%   \label{fig:seq_sensitivity}
+%% \end{figure}
+
+%% ---- R3: Leakage ablation -----------------------------------
+\subsection*{R3. Leakage-Feature Ablation Study}
+%% TODO: Insert Table R2 (leakage_ablation_summary.csv) and Figure R3 (leakage_ablation_plot.png).
+\rev{%
+  [PLACEHOLDER – Table R2 / Figure R3: Performance as each leakage-sensitive feature
+  is incrementally removed.  Quantifies how much each feature inflates R².
+  To be filled after running \texttt{q3\_leakage\_ablation.py}.]
+}
+
+%% \begin{figure}[htbp]
+%%   \centering
+%%   \includegraphics[width=\linewidth]{review_outputs/leakage_ablation_plot.png}
+%%   \caption{XGBoost R² under incremental removal of leakage-prone features.}
+%%   \label{fig:leakage_ablation}
+%% \end{figure}
+
+%% ---- R4: Regional heterogeneity ----------------------------
+\subsection*{R4. Regional Heterogeneity Analysis}
+%% TODO: Insert Table R3 (regional_performance.csv) and Figure R4 (regional_r2_barplot.png).
+\rev{%
+  [PLACEHOLDER – Table R3 / Figure R4: Per-department R², MAE, RMSE for XGBoost
+  on the corrected Senegal benchmark.
+  To be filled after running \texttt{q4\_regional\_analysis.py}.]
+}
+
+%% \begin{figure}[htbp]
+%%   \centering
+%%   \includegraphics[width=\linewidth]{review_outputs/regional_r2_barplot.png}
+%%   \caption{Regional predictive performance heterogeneity across Senegal's 14 departments.}
+%%   \label{fig:regional_barplot}
+%% \end{figure}
+
+%% ---- R5: Uncertainty / calibration -------------------------
+\subsection*{R5. Uncertainty Calibration and Error Diagnostics}
+%% TODO: Insert Figure R5 (uncertainty_calibration_plot.png),
+%%        Figure R6 (error_vs_target.png + residual_qq.png).
+\rev{%
+  [PLACEHOLDER – Figure R5: Reliability diagram (nominal vs observed prediction
+  interval coverage).  Figure R6: Absolute error vs true yield and residual Q-Q plot.
+  To be filled after running \texttt{q5\_uncertainty\_calibration.py} and
+  \texttt{q6\_error\_analysis.py}.]
+}
+
+%% ---- R6: Synthetic audit -----------------------------------
+\subsection*{R6. Synthetic-vs-Real Distributional Audit}
+%% TODO: Insert Table R4 (synthetic_audit_statistics.csv) and Figure R7.
+\rev{%
+  [PLACEHOLDER – Table R4 / Figure R7: KDE comparison and KS-test statistics
+  for real Senegal vs India-calibrated synthetic yields.
+  To be filled after running \texttt{q7\_synthetic\_audit.py}.]
+}
+
+%% \begin{figure}[htbp]
+%%   \centering
+%%   \includegraphics[width=\linewidth]{review_outputs/synthetic_vs_real_distribution.png}
+%%   \caption{Distribution audit: real Senegal yield vs India-calibrated synthetic yield.}
+%%   \label{fig:synthetic_audit}
+%% \end{figure}
+
+%% ---- R7: Simple baselines ----------------------------------
+\subsection*{R7. Comparison Against Honest Simple Baselines}
+%% TODO: Insert Table R5 (simple_baselines.csv) and Figure R8.
+\rev{%
+  [PLACEHOLDER – Table R5 / Figure R8: R², MAE, RMSE for five trivial baselines
+  (historical mean, persistence, moving average, climate-only, lag-only linear).
+  To be filled after running \texttt{q8\_simple\_baselines.py}.]
+}
+
+%% \begin{figure}[htbp]
+%%   \centering
+%%   \includegraphics[width=\linewidth]{review_outputs/simple_baselines_comparison.png}
+%%   \caption{Model performance relative to honest simple baselines.}
+%%   \label{fig:simple_baselines}
+%% \end{figure}
+
+%% ============================================================
+%% END REVISION TODO
+%% ============================================================
+
 \end{document}
