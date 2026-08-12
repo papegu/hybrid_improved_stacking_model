@@ -22,10 +22,7 @@ def ensure_output_dir():
 
 def soft_message(msg: str):
     print(f"[reviewer-experiments] {msg}")
-<<<<<<< Updated upstream
 
-=======
->>>>>>> Stashed changes
 def warn_missing_input(name: str, expected_hint: str, hard_fail: bool = False):
     msg = (
         f"Input '{name}' not found. "
@@ -34,15 +31,6 @@ def warn_missing_input(name: str, expected_hint: str, hard_fail: bool = False):
     if hard_fail:
         raise FileNotFoundError(msg)
     print(f"[reviewer-experiments][WARNING] {msg}")
-<<<<<<< Updated upstream
-=======
-
-def find_existing(candidates):
-    for p in candidates:
-        if p.exists():
-            return p
-    return None
->>>>>>> Stashed changes
 
 def load_real_senegal():
     if REAL_DATA.exists():

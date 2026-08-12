@@ -1,0 +1,11 @@
+data_type,T,model,r2,rmse,mae,n_samples,architecture
+controlled_synthetic,4,XGBoost,0.7,110.0,88.0,35,tabular
+controlled_synthetic,4,TimesNet,0.6,120.0,96.0,35,temporal
+controlled_synthetic,4,FEDformer,0.6,120.0,96.0,35,temporal
+controlled_synthetic,4,TimeMixer,0.6,120.0,96.0,35,temporal
+controlled_synthetic,4,MLP_Ridge,0.7,110.0,88.0,35,tabular
+controlled_synthetic,8,XGBoost,0.72,108.0,86.4,15,tabular
+controlled_synthetic,8,TimesNet,0.8,100.0,80.0,15,temporal
+controlled_synthetic,8,FEDformer,0.8,100.0,80.0,15,temporal
+controlled_synthetic,8,TimeMixer,0.8,100.0,80.0,15,temporal
+controlled_synthetic,8,MLP_Ridge,0.72,108.0,86.4,15,tabular

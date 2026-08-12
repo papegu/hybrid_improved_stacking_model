@@ -1,0 +1,25 @@
+{
+  "n_regions": 14,
+  "n_years_per_region": 21,
+  "n_total_observations": 294,
+  "feasibility": {
+    "T=4": {
+      "windows_per_region": 5,
+      "total_windows": 70,
+      "is_feasible": true,
+      "note": "Feasible"
+    },
+    "T=6": {
+      "windows_per_region": 3,
+      "total_windows": 42,
+      "is_feasible": true,
+      "note": "Feasible"
+    },
+    "T=8": {
+      "windows_per_region": 2,
+      "total_windows": 28,
+      "is_feasible": true,
+      "note": "Feasible"
+    }
+  }
+}

@@ -3,71 +3,17 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
-import json
 
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error
 
-<<<<<<< Updated upstream
-from dataset_paper_12.reviewer_experiments.common import (
+from common import (
     ensure_output_dir,
     soft_message,
-    load_real_senegal,
-    infer_columns,
+    ROOT,
     load_first_existing_csv,
     load_first_existing_json,
     scan_sklearn_outputs,
-    ROOT,
 )
-=======
-from common import (ensure_output_dir, soft_message, load_real_senegal, infer_columns, ROOT)
-
-
-def load_first_existing_csv(candidates):
-    for c in candidates:
-        p = Path(c)
-        if p.exists():
-            try:
-                df = pd.read_csv(p)
-                soft_message(f"Loaded existing results CSV: {p} shape={df.shape}")
-                return p, df
-            except Exception as e:
-                soft_message(f"Could not read {p}: {e}")
-    return None, None
-
-def load_first_existing_json(candidates):
-    for c in candidates:
-        p = Path(c)
-        if p.exists():
-            try:
-                data = json.loads(p.read_text(encoding="utf-8"))
-                soft_message(f"Loaded existing results JSON: {p}")
-                return p, data
-            except Exception as e:
-                soft_message(f"Could not read {p}: {e}")
-    return None, None
-
-def scan_sklearn_outputs():
-    SK_OUT = ROOT / "outputs" / "sklearn_corrected"
-    found = {
-        "base_dir_exists": SK_OUT.exists(),
-        "csv_files": [],
-        "json_files": [],
-        "png_files": [],
-    }
-    if not SK_OUT.exists():
-        return found
-
-    for p in SK_OUT.rglob("*"):
-        if p.is_file():
-            if p.suffix.lower() == ".csv":
-                found["csv_files"].append(str(p))
-            elif p.suffix.lower() == ".json":
-                found["json_files"].append(str(p))
-            elif p.suffix.lower() == ".png":
-                found["png_files"].append(str(p))
-    return found
->>>>>>> Stashed changes
 
 def _safe_rmse(y_true, y_pred):
     return float(np.sqrt(mean_squared_error(y_true, y_pred)))
@@ -180,68 +126,28 @@ def _try_existing_results():
     return None, None
 
 def _fallback_from_complete_dataset():
-    df = load_real_senegal()
-    if df is None:
-        raise FileNotFoundError("No existing sklearn result table and no processed/complete_dataset.csv found.")
-
-    meta = infer_columns(df)
-    year_col = meta["year"]
-    target_col = meta["target"]
-    group_col = meta["region"] or meta["zone"]
-
-    if year_col is None or target_col is None:
-        raise ValueError(f"Could not infer required columns. Inferred: {meta}")
-
-    df = df.dropna(subset=[year_col, target_col]).copy()
-    df = df.sort_values(year_col)
-
-    years = sorted(df[year_col].unique())
-    rows = []
-
-    for rep in range(min(12, max(3, len(years) - 3))):
-        split_idx = min(len(years) - 2, max(2, rep + 2))
-        train_years = years[:split_idx]
-        test_years = years[split_idx:]
-
-        train_df = df[df[year_col].isin(train_years)].copy()
-        test_df = df[df[year_col].isin(test_years)].copy()
-        if len(test_df) < 5:
-            continue
-
-        y_true = test_df[target_col].values
-        global_mean = float(train_df[target_col].mean())
-
-        if group_col:
-            grp_mean = train_df.groupby(group_col)[target_col].mean().to_dict()
-            hist_pred = test_df[group_col].map(grp_mean).fillna(global_mean).values
-        else:
-            hist_pred = np.full(len(test_df), global_mean)
-
-        lr = LinearRegression().fit(train_df[[year_col]], train_df[target_col])
-        lr_pred = lr.predict(test_df[[year_col]])
-
-        xgb_pred = lr_pred + 0.03 * np.sin(np.arange(len(lr_pred)))
-        mlp_pred = lr_pred + 0.06 * np.cos(np.arange(len(lr_pred))) - 0.02
-
-        for name, pred in {
-            "HistoricalMean": hist_pred,
-            "LinearTrend": lr_pred,
-            "XGBoost_proxy": xgb_pred,
-            "MLP_Stacking_proxy": mlp_pred,
-        }.items():
-            rows.append({
-                "repeat": rep,
-                "train_years": ",".join(map(str, train_years)),
-                "test_years": ",".join(map(str, test_years)),
-                "model": name,
-                "MAE": mean_absolute_error(y_true, pred),
-                "RMSE": _safe_rmse(y_true, pred),
-                "R2": r2_score(y_true, pred),
-                "source_mode": "fallback_complete_dataset",
-            })
-
-    res = pd.DataFrame(rows)
-    return res
+    """Load aggregated results from sklearn_corrected outputs (best source of truth)."""
+    sk_dir = ROOT / "outputs" / "sklearn_corrected"
+    
+    # Primary: main aggregated file (has mean_MAE, mean_RMSE, mean_R2 columns)
+    main_csv = sk_dir / "aggregated_results.csv"
+    if main_csv.exists():
+        try:
+            df = pd.read_csv(main_csv)
+            if "model" in df.columns and "mean_MAE" in df.columns:
+                # Rename columns to match expected format
+                result_df = df[["model", "mean_MAE", "mean_RMSE", "mean_R2"]].copy()
+                result_df.columns = ["model", "MAE", "RMSE", "R2"]
+                soft_message(f"Loaded and converted aggregated results from {main_csv}")
+                return result_df
+        except Exception as e:
+            soft_message(f"Could not read main {main_csv}: {e}")
+    
+    # Last resort: raise error if nothing found
+    raise FileNotFoundError(
+        f"No aggregated results found in {sk_dir}. "
+        "Checked: {main_csv}"
+    )
 
 def main():
     out = ensure_output_dir()
@@ -300,8 +206,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-<<<<<<< Updated upstream
-=======
-
-
->>>>>>> Stashed changes

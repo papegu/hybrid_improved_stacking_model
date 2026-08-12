@@ -1,0 +1,10 @@
+model,hyperparameters,source
+XGBoost_default,"n_estimators=100, random_state=42, verbosity=0",validated benchmark config (millet_pipeline_geocarto_revision.py#322)
+XGBoost_tuned,"n_estimators=300, max_depth=4, learning_rate=0.1, subsample=0.8, colsample_bytree=0.6, min_child_weight=5",tuned via random search 20 trials (millet_pipeline_optimized_final.py#1320-1325; rerun_outputs seed_0)
+GradientBoosting,"random_state=42; other parameters default (n_estimators=100, learning_rate=0.1, subsample=1.0)",validated benchmark config (millet_pipeline_geocarto_revision.py#319)
+RandomForest,"n_estimators=100, random_state=42, n_jobs=-1",validated benchmark config (millet_pipeline_geocarto_revision.py#318)
+LinearRegression,"No tunable hyperparameters (OLS)",sklearn default
+Ridge,"alpha=1.0",validated benchmark config (millet_pipeline_geocarto_revision.py#314)
+PCA_LogReg_Stacking,"PCA(n_components=3), LogisticRegression(random_state=42)",stacking config (millet_pipeline_miel_corrected.py)
+MLP_Stacking_default,"hidden_layer_sizes=(128,64), max_iter=200, learning_rate_init=0.001, batch_size=32, epochs=50",stacking config (millet_pipeline_optimized_final.py#1823-1824)
+MLP_Stacking_Tuned,"[VARIABLE - tuned via random search 20 trials] typical: hidden_layer_sizes=(256,128), learning_rate_init=0.0005, dropout=0.2, batch_size=32, epochs=50",tuned search result (millet_pipeline_optimized_final.py#1660-1707; see tuning_results.csv)

@@ -1,0 +1,60 @@
+{
+  "timestamp": "2026-08-12T21:58:02.164934",
+  "global_seed": 42,
+  "random_seeds": [
+    0,
+    1,
+    2
+  ],
+  "experiments": [
+    {
+      "experiment": "r2",
+      "status": "SUCCESS",
+      "reason": null,
+      "stdout_lines": 119,
+      "timestamp": "2026-08-12T21:57:15.305290"
+    },
+    {
+      "experiment": "r3",
+      "status": "SUCCESS",
+      "reason": null,
+      "stdout_lines": 115,
+      "timestamp": "2026-08-12T21:57:27.423668"
+    },
+    {
+      "experiment": "r4",
+      "status": "SUCCESS",
+      "reason": null,
+      "stdout_lines": 15,
+      "timestamp": "2026-08-12T21:57:32.778389"
+    },
+    {
+      "experiment": "r5",
+      "status": "SUCCESS",
+      "reason": null,
+      "stdout_lines": 11,
+      "timestamp": "2026-08-12T21:57:37.892693"
+    },
+    {
+      "experiment": "r6",
+      "status": "SUCCESS",
+      "reason": null,
+      "stdout_lines": 18,
+      "timestamp": "2026-08-12T21:57:49.782761"
+    },
+    {
+      "experiment": "r7",
+      "status": "SUCCESS",
+      "reason": null,
+      "stdout_lines": 21,
+      "timestamp": "2026-08-12T21:57:55.143996"
+    },
+    {
+      "experiment": "r8",
+      "status": "SUCCESS",
+      "reason": null,
+      "stdout_lines": 17,
+      "timestamp": "2026-08-12T21:58:02.135664"
+    }
+  ]
+}

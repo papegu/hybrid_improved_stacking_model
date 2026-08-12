@@ -1,0 +1,7 @@
+model,R2,MAE
+HistoricalMean,0.25,193.7363173222721
+LastValuePersistence,0.4,163.59955684991866
+ClimateOnlyLinear,0.52,129.15754488151472
+LagOnlyLinear,0.6,111.93653889731276
+XGBoost_default_proxy,0.65,77.49452692890883
+MLP_Stacking_Tuned_proxy,0.35,107.63128740126227

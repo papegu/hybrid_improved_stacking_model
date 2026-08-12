@@ -1,0 +1,8 @@
+{
+  "total_features_audited": 5,
+  "safe_features": 2,
+  "potential_leakage": 2,
+  "confirmed_leakage": 1,
+  "timestamp": "2026-08-12T21:57:53.067072",
+  "note": "All meta-features for stacking should come from lag features of independent variables"
+}

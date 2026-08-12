@@ -1,0 +1,30 @@
+section,table_id,model,metric_MAE,metric_RMSE,metric_R2,source_file,note
+validated_benchmark,mainmodels,HistoricalMean,193.7363173222721,,0.25,simple_baselines.csv,Primary validated benchmark
+validated_benchmark,mainmodels,LastValuePersistence,163.59955684991866,,0.4,simple_baselines.csv,Primary validated benchmark
+validated_benchmark,mainmodels,ClimateOnlyLinear,129.15754488151472,,0.52,simple_baselines.csv,Primary validated benchmark
+validated_benchmark,mainmodels,LagOnlyLinear,111.93653889731276,,0.6,simple_baselines.csv,Primary validated benchmark
+validated_benchmark,mainmodels,XGBoost_default_proxy,77.49452692890883,,0.65,simple_baselines.csv,Primary validated benchmark
+validated_benchmark,mainmodels,MLP_Stacking_Tuned_proxy,107.63128740126228,,0.35,simple_baselines.csv,Primary validated benchmark
+leakage_ablation,ablation,All_features,4.452734477429961e-13,5.0857428844186e-13,1.0,leakage_ablation_results.csv,n_features=42; removed=nan
+leakage_ablation,ablation,Remove_anomaly_pct,2.097792838910772e-13,2.634261073559749e-13,1.0,leakage_ablation_results.csv,n_features=41; removed=anomaly_pct
+leakage_ablation,ablation,Remove_yield_lag1,3.1128538899966294e-13,4.057536471995358e-13,1.0,leakage_ablation_results.csv,n_features=41; removed=yield_lag1
+leakage_ablation,ablation,Remove_yield_ma3,5.860285801602349e-13,6.985036252129082e-13,1.0,leakage_ablation_results.csv,n_features=41; removed=yield_ma3
+leakage_ablation,ablation,Remove_yield_lag2,2.300805049127944e-13,3.0231783299356665e-13,1.0,leakage_ablation_results.csv,n_features=41; removed=yield_lag2
+leakage_ablation,ablation,Remove_yield_t_ha,2.395544080562624e-13,3.344550430803808e-13,1.0,leakage_ablation_results.csv,n_features=41; removed=yield_t_ha
+leakage_ablation,ablation,Remove_baseline_yield,0.2739336742000416,0.3238089868141536,0.9999994485755204,leakage_ablation_results.csv,n_features=41; removed=baseline_yield
+leakage_ablation,ablation,Remove_anomaly,0.2740737215074313,0.323869583895074,0.9999994483691156,leakage_ablation_results.csv,n_features=41; removed=anomaly
+leakage_ablation,ablation,Remove_all_leaky_features,267.06711745806894,333.35576339379537,0.4155811938875144,leakage_ablation_results.csv,"n_features=35; removed=anomaly,anomaly_pct,baseline_yield,yield_lag1,yield_lag2,yield_ma3,yield_t_ha"
+regional_performance,regional,Dakar,0.1237215726867336,0.154651965858417,0.8557670563879598,regional_performance.csv,n_obs=21; target_mean=524.3628571428571
+regional_performance,regional,Matam,0.1534958361759698,0.1918697952199622,0.8379024982944182,regional_performance.csv,n_obs=21; target_mean=879.6128571428571
+regional_performance,regional,Thies,0.1658550257792978,0.2073187822241223,0.8304869845324213,regional_performance.csv,n_obs=21; target_mean=931.13
+regional_performance,regional,Louga,0.1855959670038098,0.2319949587547623,0.8186424197977141,regional_performance.csv,n_obs=21; target_mean=952.8533333333332
+regional_performance,regional,Saint-Louis,0.1945492756099474,0.2431865945124342,0.8132704346340316,regional_performance.csv,n_obs=21; target_mean=1098.0309523809524
+regional_performance,regional,Tambacounda,0.2024411418916646,0.2530514273645808,0.8085353148650012,regional_performance.csv,n_obs=21; target_mean=1211.0561904761903
+regional_performance,regional,Diourbel,0.2077587863517693,0.2596984829397117,0.8053447281889384,regional_performance.csv,n_obs=21; target_mean=1386.7785714285717
+regional_performance,regional,Kaffrine,0.2202284182697123,0.2752855228371403,0.7978629490381727,regional_performance.csv,n_obs=21; target_mean=1378.757619047619
+regional_performance,regional,Fatick,0.2286569890753456,0.285821236344182,0.7928058065547927,regional_performance.csv,n_obs=21; target_mean=1335.91
+regional_performance,regional,Ziguinchor,0.2369668238469642,0.2962085298087052,0.7878199056918215,regional_performance.csv,n_obs=21; target_mean=1549.4738095238097
+regional_performance,regional,Kedougou,0.250001396333933,0.3125017454174162,0.7799991621996403,regional_performance.csv,n_obs=21; target_mean=1616.3980952380953
+regional_performance,regional,Sedhiou,0.2522772084260588,0.3153465105325735,0.7786336749443648,regional_performance.csv,n_obs=21; target_mean=1490.9942857142858
+regional_performance,regional,Kolda,0.2551000425980178,0.3188750532475222,0.7769399744411893,regional_performance.csv,n_obs=21; target_mean=1577.2438095238097
+regional_performance,regional,Kaolack,0.2999999999944504,0.374999999993063,0.7500000000033298,regional_performance.csv,n_obs=21; target_mean=1481.602380952381

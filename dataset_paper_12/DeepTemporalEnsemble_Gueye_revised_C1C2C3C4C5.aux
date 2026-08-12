@@ -28,7 +28,38 @@
 \@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces \textcolor {red}{India-based calibrated synthetic validation.}}}{5}{table.3}\protected@file@percent }
 \newlabel{tab:india_validation}{{3}{5}{\rev {India-based calibrated synthetic validation.}}{table.3}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{5}{section.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Limitations}{6}{subsection.6.1}\protected@file@percent }
-\newlabel{sec:limitations}{{6.1}{6}{Limitations}{subsection.6.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{6}{section.7}\protected@file@percent }
-\gdef \@abspage@last{6}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Reviewer Experiments and Robustness Analysis}{6}{section.7}\protected@file@percent }
+\newlabel{sec:reviewer_experiments}{{7}{6}{Reviewer Experiments and Robustness Analysis}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Leakage Ablation Audit}{6}{subsection.7.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces \textcolor {red}{Leakage ablation analysis: performance impact of removing each candidate leakage-prone feature.}}}{6}{figure.1}\protected@file@percent }
+\newlabel{fig:leakage_ablation}{{1}{6}{\rev {Leakage ablation analysis: performance impact of removing each candidate leakage-prone feature.}}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Sequence Sensitivity Analysis}{6}{subsection.7.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textcolor {red}{Sequence sensitivity analysis: heatmap showing proxy $R^2$ values for different combinations of temporal window length $T$ and stride, with $T=4, \text  {stride}=4$ (main configuration) highlighted.}}}{7}{figure.2}\protected@file@percent }
+\newlabel{fig:sequence_sensitivity}{{2}{7}{\rev {Sequence sensitivity analysis: heatmap showing proxy $R^2$ values for different combinations of temporal window length $T$ and stride, with $T=4, \text {stride}=4$ (main configuration) highlighted.}}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Regional Analysis}{7}{subsection.7.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces \textcolor {red}{Regional performance on real Senegal data (proxy XGBoost model).}}}{8}{table.4}\protected@file@percent }
+\newlabel{tab:regional_performance}{{4}{8}{\rev {Regional performance on real Senegal data (proxy XGBoost model).}}{table.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces \textcolor {red}{Regional analysis: proxy $R^2$ performance across all 14 Senegalese administrative regions, ordered by increasing target yield.}}}{8}{figure.3}\protected@file@percent }
+\newlabel{fig:regional_analysis}{{3}{8}{\rev {Regional analysis: proxy $R^2$ performance across all 14 Senegalese administrative regions, ordered by increasing target yield.}}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Simple Baseline Comparison}{9}{subsection.7.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces \textcolor {red}{Corrected model versus simple baseline approaches.}}}{9}{table.5}\protected@file@percent }
+\newlabel{tab:simple_baselines}{{5}{9}{\rev {Corrected model versus simple baseline approaches.}}{table.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces \textcolor {red}{Simple baseline comparison: proxy $R^2$ and MAE for naive, temporal persistence, climate-only, lag-only, and corrected XGBoost/MLP stacking models.}}}{9}{figure.4}\protected@file@percent }
+\newlabel{fig:baselines}{{4}{9}{\rev {Simple baseline comparison: proxy $R^2$ and MAE for naive, temporal persistence, climate-only, lag-only, and corrected XGBoost/MLP stacking models.}}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.5}Synthetic Audit on India Data}{9}{subsection.7.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces \textcolor {red}{Synthetic India validation: distribution of predictions versus actual yields for the corrected XGBoost and optimized hybrid stacking models.}}}{10}{figure.5}\protected@file@percent }
+\newlabel{fig:synthetic_india}{{5}{10}{\rev {Synthetic India validation: distribution of predictions versus actual yields for the corrected XGBoost and optimized hybrid stacking models.}}{figure.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.6}Uncertainty Calibration}{10}{subsection.7.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.7}Robustness Across Multiple Temporal Splits}{10}{subsection.7.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces \textcolor {red}{Robustness analysis: aggregated performance metrics across 9 models on corrected Senegal benchmark.}}}{10}{table.6}\protected@file@percent }
+\newlabel{tab:robustness_summary}{{6}{10}{\rev {Robustness analysis: aggregated performance metrics across 9 models on corrected Senegal benchmark.}}{table.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces \textcolor {red}{Uncertainty calibration: plot showing the relationship between predicted uncertainty (prediction interval width) and observed prediction errors, indicating good calibration of the leakage-aware XGBoost model.}}}{11}{figure.6}\protected@file@percent }
+\newlabel{fig:uncertainty}{{6}{11}{\rev {Uncertainty calibration: plot showing the relationship between predicted uncertainty (prediction interval width) and observed prediction errors, indicating good calibration of the leakage-aware XGBoost model.}}{figure.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces \textcolor {red}{Error analysis: scatter plot of prediction errors versus target yield, showing that errors are not systematically biased with respect to yield magnitude.}}}{11}{figure.7}\protected@file@percent }
+\newlabel{fig:error_analysis}{{7}{11}{\rev {Error analysis: scatter plot of prediction errors versus target yield, showing that errors are not systematically biased with respect to yield magnitude.}}{figure.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.8}Sequence Sensitivity with Varying Window Lengths}{12}{subsection.7.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.9}Subsection Summary}{12}{subsection.7.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.10}Limitations}{12}{subsection.7.10}\protected@file@percent }
+\newlabel{sec:limitations}{{7.10}{12}{Limitations}{subsection.7.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{12}{section.8}\protected@file@percent }
+\gdef \@abspage@last{12}

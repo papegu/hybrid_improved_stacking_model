@@ -1,0 +1,7 @@
+{
+  "latitude_residual_correlation": 0.01264845570335985,
+  "longitude_residual_correlation": 0.0841099674397043,
+  "rainfall_residual_correlation": -0.07293446753179934,
+  "confounding_detected": false,
+  "note": "Correlations indicate potential geographic confounding"
+}

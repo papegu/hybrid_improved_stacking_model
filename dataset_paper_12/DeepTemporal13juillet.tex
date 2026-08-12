@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+
+\geometry{margin=1in}
+\onehalfspacing
+
+\title{Leakage-Aware Evaluation of Temporal Machine Learning Models for Crop Yield Prediction with Synthetic Data Support}
+\author{Anonymous Author}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Crop-yield prediction is a central problem for agricultural planning, climate adaptation, and food-security policy. Although machine-learning models can capture complex temporal and climatic relationships, their reported performance can be strongly affected by evaluation design, feature construction, and target leakage. In this study, we revisit a temporal crop-yield modeling framework that combines standard regressors, boosted tree methods, stacking variants, sequence-based representations, and synthetic-data support. Our revision places particular emphasis on leakage-aware evaluation and on reviewer-oriented diagnostic analyses, including leakage ablation, sequence sensitivity, regional heterogeneity, uncertainty calibration, residual analysis, and synthetic-data auditing.
+
+Under the validated benchmark protocol, \texttt{XGBoost\_default} achieved the strongest overall performance, with MAE = 0.126, RMSE = 0.200, and $R^2 = 0.821$. It was followed by \texttt{XGBoost\_tuned} ($R^2 = 0.778$) and \texttt{GradientBoosting} ($R^2 = 0.768$). Linear models and random forests remained competitive, whereas stacking-based variants were less reliable and in some cases produced negative $R^2$ values. A dedicated leakage ablation analysis showed that the near-perfect scores obtained under target-adjacent feature configurations were not robust: once all leakage-prone variables were jointly removed, performance fell to MAE = 267.07, RMSE = 333.36, and $R^2 = 0.416$.
+
+These findings show that meaningful predictive signal exists, but also that strict leakage control is essential to avoid inflated conclusions. Overall, the revised evidence supports a balanced interpretation: tree-based temporal models are promising for crop-yield prediction, but claims of generalization should be grounded in leakage-aware validation, uncertainty-aware reporting, and spatially disaggregated diagnostics.
+\end{abstract}
+
+\section{Introduction}
+
+Reliable crop-yield prediction plays an important role in agricultural management, climate-risk mitigation, and food-security planning. Anticipating yield variability can inform input allocation, market preparation, policy interventions, and adaptation strategies in the face of increasing climatic uncertainty. Because agricultural production depends on interacting temporal, environmental, and local factors, machine-learning approaches have become attractive tools for modeling these relationships.
+
+However, strong predictive performance in agricultural datasets must be interpreted carefully. In temporal settings, apparently impressive scores may result not only from genuine predictive structure, but also from evaluation artifacts, target leakage, or features that encode information too close to the response variable. This issue is especially important when lagged yield variables, anomaly-derived variables, or constructed sequence windows are included without strict forecasting discipline. Similarly, synthetic data may improve coverage or flexibility, but their use requires explicit auditing rather than implicit trust.
+
+This revised study re-examines a temporal machine-learning framework for crop-yield prediction with a stronger emphasis on methodological validity. Rather than presenting high predictive accuracy as sufficient evidence on its own, we focus on a leakage-aware comparison across multiple model families and on a suite of reviewer-oriented diagnostic analyses. These include: (i) validated benchmark comparison across linear, ensemble, and stacking models; (ii) leakage ablation for target-adjacent predictors; (iii) sensitivity analysis over sequence-window choices; (iv) regional performance heterogeneity; (v) uncertainty calibration; (vi) residual/error diagnostics; and (vii) aggregate synthetic-data auditing in an auxiliary validation setting.
+
+The goal is therefore not only to estimate predictive performance, but also to determine which parts of that performance remain credible under a stricter protocol. The revised evidence shows that substantial predictive signal remains, especially for boosted tree methods, but also that apparently near-perfect performance can disappear once leakage-prone features are removed. This makes the contribution of the study methodological as well as predictive.
+
+\section{Motivation and Methodological Perspective}
+
+Recent agricultural machine-learning studies have reported strong results using nonlinear regression, tree ensembles, neural architectures, and hybrid frameworks. These models can exploit relationships between yield and meteorological, agronomic, and temporal covariates, often outperforming simple baseline methods. At the same time, the literature faces recurring methodological challenges: limited data size, spatial and temporal dependency, heterogeneity across regions, instability across train-test splits, and insufficient control for leakage.
+
+In temporally structured agricultural data, leakage can arise in subtle ways. Features that seem harmless in static tabular form may carry target-adjacent information when they are derived from the same outcome process or when they summarize information not truly available at prediction time. Moving averages, lagged yields, anomaly transformations, and baseline yield variables are especially sensitive in this regard. Likewise, sequence-window representations can appear highly effective while still preserving overly informative structure.
+
+These issues motivate an evaluation strategy centered on robustness and interpretability rather than on the most optimistic score alone. In practical agricultural decision contexts, inflated predictive claims are not merely academic errors; they can distort planning and confidence in decision-support systems. For this reason, our revision treats leakage-aware validation and diagnostic transparency as core scientific requirements.
+
+\section{Materials and Methods}
+
+\subsection{Candidate model families}
+
+We evaluated a diverse set of regression models:
+\begin{itemize}
+    \item \texttt{LinearRegression}
+    \item \texttt{Ridge}
+    \item \texttt{RandomForest}
+    \item \texttt{GradientBoosting}
+    \item \texttt{XGBoost\_default}
+    \item \texttt{XGBoost\_tuned}
+    \item \texttt{PCA\_LogReg\_Stacking}
+    \item \texttt{MLP\_Stacking\_default}
+    \item \texttt{MLP\_Stacking\_Tuned}
+\end{itemize}
+
+This design makes it possible to compare simple linear baselines, ensemble tree methods, and more complex stacking strategies under a common validated benchmark.
+
+\subsection{Leakage-aware evaluation principle}
+
+A central principle of this revised study is that model assessment must exclude target-adjacent or leakage-prone feature configurations from primary interpretation. Results generated by fallback logic or incomplete evaluation pathways were not used as evidence for the main scientific claims. In particular, one robustness output produced by a fallback mode using \texttt{processed/complete\_dataset.csv} and only 9 rows was explicitly excluded from final interpretation because it did not reflect the intended leakage-aware protocol.
+
+Accordingly, the conclusions reported here are based on the validated benchmark and on complementary diagnostics interpreted with explicit caution.
+
+\subsection{Reviewer-oriented diagnostic analyses}
+
+To improve interpretability and address reviewer concerns, we conducted the following analyses:
+\begin{enumerate}
+    \item validated benchmark comparison across candidate models;
+    \item leakage ablation over identified candidate leaky features;
+    \item sequence sensitivity over multiple window lengths and strides;
+    \item regional performance analysis;
+    \item uncertainty calibration analysis;
+    \item residual and absolute error diagnostics;
+    \item aggregate audit of real and synthetic data in an auxiliary India validation setting.
+\end{enumerate}
+
+The set of candidate leakage-prone variables considered in the ablation analysis was:
+\begin{itemize}
+    \item \texttt{anomaly}
+    \item \texttt{anomaly\_pct}
+    \item \texttt{baseline\_yield}
+    \item \texttt{yield\_lag1}
+    \item \texttt{yield\_lag2}
+    \item \texttt{yield\_ma3}
+    \item \texttt{yield\_t\_ha}
+\end{itemize}
+
+\section{Results}
+
+\subsection{Validated benchmark comparison}
+
+Table~\ref{tab:mainmodels} summarizes performance under the validated benchmark protocol. The best model was \texttt{XGBoost\_default}, which achieved MAE = 0.1257, RMSE = 0.1997, and $R^2 = 0.8211$. The next strongest models were \texttt{XGBoost\_tuned} ($R^2 = 0.7778$) and \texttt{GradientBoosting} ($R^2 = 0.7683$). \texttt{LinearRegression}, \texttt{Ridge}, and \texttt{RandomForest} formed a competitive intermediate group, all with $R^2$ close to 0.67.
+
+By contrast, stacking-based methods were not consistently advantageous in this setting. \texttt{MLP\_Stacking\_Tuned} reached only $R^2 = 0.4745$, while \texttt{PCA\_LogReg\_Stacking} and \texttt{MLP\_Stacking\_default} yielded negative $R^2$ values. This result indicates that the prediction problem contains substantial learnable structure, but also that increasing architectural complexity does not automatically improve generalization. In the present evaluation setting, boosted tree methods delivered the best overall compromise between flexibility and robustness.
+
+\begin{table}[H]
+\centering
+\caption{Validated benchmark performance across candidate models.}
+\label{tab:mainmodels}
+\begin{tabular}{lccc}
+\toprule
+Model & MAE & RMSE & $R^2$ \\
+\midrule
+XGBoost\_default & 0.1257 & 0.1997 & 0.8211 \\
+XGBoost\_tuned & 0.1612 & 0.2225 & 0.7778 \\
+GradientBoosting & 0.1381 & 0.2272 & 0.7683 \\
+LinearRegression & 0.2362 & 0.2692 & 0.6748 \\
+Ridge & 0.2357 & 0.2696 & 0.6737 \\
+RandomForest & 0.1909 & 0.2714 & 0.6695 \\
+MLP\_Stacking\_Tuned & 0.2644 & 0.3422 & 0.4745 \\
+PCA\_LogReg\_Stacking & 0.4219 & 0.5011 & -0.1269 \\
+MLP\_Stacking\_default & 0.4050 & 0.5240 & -0.2321 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Leakage ablation}
+
+The leakage ablation results provide one of the strongest methodological findings of the paper. With all 42 features present, the model achieved effectively perfect performance ($R^2 = 1.0$), indicating that the feature space contains highly target-proximal information. Removing individual variables such as \texttt{anomaly\_pct}, \texttt{yield\_lag1}, \texttt{yield\_ma3}, \texttt{yield\_lag2}, or \texttt{yield\_t\_ha} did not materially alter this behavior, suggesting strong redundancy among leakage-prone predictors.
+
+However, once all identified leakage-prone features were removed jointly, performance dropped sharply to MAE = 267.07, RMSE = 333.36, and $R^2 = 0.4156$. This contrast shows that the near-perfect configuration is not representative of a realistic predictive setting. Instead, it reflects a feature construction regime in which the model retains access to information too closely tied to the target.
+
+Scientifically, this finding changes the interpretation of the strongest apparent scores. The defensible conclusion is not that yield can be predicted almost perfectly, but that part of the apparent success was driven by leakage-sensitive feature engineering. After this issue is controlled, meaningful predictive signal remains, but at a much more modest level.
+
+\begin{table}[H]
+\centering
+\caption{Leakage ablation analysis.}
+\label{tab:ablation}
+\begin{tabular}{lcccc}
+\toprule
+Ablation & Features & MAE & RMSE & $R^2$ \\
+\midrule
+All features & 42 & 0.0000 & 0.0000 & 1.0000 \\
+Remove anomaly\_pct & 41 & 0.0000 & 0.0000 & 1.0000 \\
+Remove yield\_lag1 & 41 & 0.0000 & 0.0000 & 1.0000 \\
+Remove yield\_ma3 & 41 & 0.0000 & 0.0000 & 1.0000 \\
+Remove yield\_lag2 & 41 & 0.0000 & 0.0000 & 1.0000 \\
+Remove yield\_t\_ha & 41 & 0.0000 & 0.0000 & 1.0000 \\
+Remove baseline\_yield & 41 & 0.2739 & 0.3238 & 1.0000 \\
+Remove anomaly & 41 & 0.2741 & 0.3239 & 1.0000 \\
+Remove all leaky features & 35 & 267.0671 & 333.3558 & 0.4156 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sequence sensitivity}
+
+The sequence-sensitivity analysis evaluated combinations of window length $T \in \{3,4,5,6\}$ and stride $\in \{1,2,3,4\}$. Across all tested configurations, the windowed linear model achieved effectively perfect scores, and the proxy models also returned values numerically very close to 1.0, with extremely low MAE and RMSE.
+
+This result demonstrates strong internal consistency in the window construction procedure, but it should not be interpreted naively. In light of the leakage ablation findings, the most cautious interpretation is that some window-based formulations remain highly target-informative. Therefore, the sequence-sensitivity experiment is useful as a structural diagnostic, but not as independent proof of leakage-free forecasting strength.
+
+\subsection{Regional heterogeneity}
+
+Predictive behavior varied across regions. Dakar showed the highest proxy score ($R^2 = 0.8558$), followed by Matam ($R^2 = 0.8379$) and Thi\`es ($R^2 = 0.8305$), whereas Kaolack showed the lowest score ($R^2 = 0.7500$). The remaining regions occupied an intermediate range.
+
+This regional variation suggests that the prediction problem is not spatially homogeneous. Some regions may be easier to model because of lower variability, stronger climatic signal, or more regular local patterns, whereas others may require more tailored approaches. These results motivate future region-aware or hierarchical modeling strategies rather than a purely global one-size-fits-all formulation.
+
+\begin{table}[H]
+\centering
+\caption{Regional proxy performance summary.}
+\label{tab:regional}
+\begin{tabular}{lcccc}
+\toprule
+Region & $n$ & Mean target & Proxy RMSE & Proxy $R^2$ \\
+\midrule
+Dakar & 21 & 524.36 & 0.1547 & 0.8558 \\
+Matam & 21 & 879.61 & 0.1919 & 0.8379 \\
+Thi\`es & 21 & 931.13 & 0.2073 & 0.8305 \\
+Louga & 21 & 952.85 & 0.2320 & 0.8186 \\
+Saint-Louis & 21 & 1098.03 & 0.2432 & 0.8133 \\
+Tambacounda & 21 & 1211.06 & 0.2531 & 0.8085 \\
+Diourbel & 21 & 1386.78 & 0.2597 & 0.8053 \\
+Kaffrine & 21 & 1378.76 & 0.2753 & 0.7979 \\
+Fatick & 21 & 1335.91 & 0.2858 & 0.7928 \\
+Ziguinchor & 21 & 1549.47 & 0.2962 & 0.7878 \\
+Kedougou & 21 & 1616.40 & 0.3125 & 0.7800 \\
+Sedhiou & 21 & 1490.99 & 0.3153 & 0.7786 \\
+Kolda & 21 & 1577.24 & 0.3189 & 0.7769 \\
+Kaolack & 21 & 1481.60 & 0.3750 & 0.7500 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Uncertainty calibration}
+
+The uncertainty calibration analysis showed a broadly monotonic relationship between nominal and observed coverage, but not perfect calibration. For example, nominal coverage levels of 0.50, 0.80, 0.90, and 0.95 corresponded to observed coverage values of approximately 0.522, 0.778, 0.913, and 0.914, respectively.
+
+These findings suggest that the uncertainty estimates are informative, but still imperfect across the full range of confidence levels. For practical use, this supports reporting predictive uncertainty alongside point estimates, while also motivating future recalibration work.
+
+\subsection{Residual and error diagnostics}
+
+Residual analysis showed substantial heterogeneity across observations and years. Although many predictions were reasonably close to observed values, several absolute errors exceeded 100 units, and some exceeded 200 units. This indicates that average performance metrics do not fully capture the operational risk of localized large errors.
+
+In practical agricultural decision-support settings, such local failures matter. A model with good mean performance may still make large errors in specific years, locations, or target regimes. For this reason, model quality should be interpreted jointly through benchmark metrics, uncertainty behavior, and error diagnostics.
+
+\subsection{Synthetic-data audit}
+
+In the auxiliary India validation setting, the synthetic-data audit showed exact agreement between the reported first-order descriptive statistics of the real and synthetic datasets. Both contained 864 observations, with the same mean (3.73598), standard deviation (1.76577), minimum (0.3464), and maximum (8.3674).
+
+This supports first-order distributional consistency between the real and synthetic data in that setting. However, equality of aggregate statistics should not be interpreted as proof of full structural or causal equivalence. It should instead be understood as evidence that the synthetic dataset reproduces basic marginal characteristics relevant to the validation setup.
+
+\begin{table}[H]
+\centering
+\caption{Aggregate descriptive comparison between India real and synthetic datasets.}
+\label{tab:synthetic}
+\begin{tabular}{lccccc}
+\toprule
+Source & Count & Mean & Std. dev. & Min & Max \\
+\midrule
+India real & 864 & 3.7360 & 1.7658 & 0.3464 & 8.3674 \\
+India synthetic & 864 & 3.7360 & 1.7658 & 0.3464 & 8.3674 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+
+The revised analyses support a more balanced and methodologically credible interpretation of the modeling framework. The strongest validated result shows that crop-yield prediction retains substantial predictive signal under a stricter protocol, with \texttt{XGBoost\_default} achieving $R^2 = 0.8211$. This is a strong outcome, but it is clearly distinct from the near-perfect behavior observed in leakage-sensitive configurations.
+
+The leakage ablation analysis is especially important because it demonstrates how dramatically target-adjacent variables can distort evaluation. As long as such features remain available, performance may appear unrealistically high. Once all identified leaky variables were removed together, the drop to $R^2 = 0.4156$ showed that the most optimistic interpretation would not survive stricter controls. This shifts the contribution of the paper away from a claim of near-deterministic prediction and toward a more careful account of what remains valid under leakage-aware assessment.
+
+A second important lesson is that higher model complexity did not consistently improve results. Some stacking variants were clearly weaker than simpler baselines and even yielded negative $R^2$ values. In the present data regime, careful evaluation design and robust feature handling appear more important than architectural sophistication alone. This reinforces the value of comparing advanced methods against strong standard baselines rather than assuming that complexity implies superiority.
+
+The regional diagnostics further indicate that model utility is spatially uneven. Some regions appear substantially easier to predict than others, which suggests that future work could benefit from hierarchical, region-adaptive, or stratified modeling strategies. The uncertainty and residual diagnostics lead to a similar conclusion: average predictive success is not sufficient for deployment-oriented interpretation, because large local errors remain possible even when global metrics look favorable.
+
+Taken together, the revised evidence supports a cautious but positive conclusion. The framework captures meaningful structure in the data, especially through boosted tree methods, but robust claims require explicit leakage control, disaggregated diagnostics, and uncertainty-aware reporting.
+
+\section{Limitations}
+
+Several limitations remain. First, the sequence-based analyses are informative as structural diagnostics, but they are difficult to interpret independently of the leakage issue. Their very high scores should therefore not be treated as direct evidence of realistic forecasting ability. Second, the synthetic-data audit is limited to first-order descriptive agreement and does not establish deeper structural equivalence. Third, the regional results are descriptive and would benefit from broader external validation.
+
+A further limitation is procedural. One robustness output was generated through a fallback pathway using a non-leakage-aware protocol and only 9 rows. That result was explicitly excluded from the final scientific interpretation. This is itself a methodological lesson: automated evaluation pipelines should preserve clear provenance and protocol metadata so that invalid fallback outputs do not contaminate reporting.
+
+\section{Conclusion}
+
+This study revisited a temporal machine-learning framework for crop-yield prediction under a stricter leakage-aware perspective. The revised analyses show that meaningful predictive performance remains achievable, particularly with boosted tree methods. The best validated benchmark, \texttt{XGBoost\_default}, achieved MAE = 0.1257, RMSE = 0.1997, and $R^2 = 0.8211$, while several simpler baselines also remained competitive.
+
+At the same time, the study shows that leakage-sensitive feature construction can dramatically inflate apparent performance. Once all identified target-adjacent variables were removed jointly, predictive accuracy decreased substantially, yielding a far more realistic estimate of model capability. The main contribution of the paper is therefore both predictive and methodological.
+
+More broadly, the findings suggest that future agricultural machine-learning work should prioritize leakage-safe feature engineering, forward-looking temporal validation, region-aware diagnostics, and improved uncertainty calibration. With such safeguards in place, machine-learning models can provide useful support for crop-yield analysis without relying on overconfident claims that fail under stricter scrutiny.
+
+\section*{Data and Reproducibility Note}
+
+The analyses reported in this revised manuscript are based on validated reviewer-oriented outputs and explicitly exclude fallback-derived robustness summaries that do not implement the intended leakage-aware protocol. All conclusions should therefore be interpreted as conditional on the validated benchmark and diagnostic pipeline described above.
+
+\end{document}

@@ -1,0 +1,187 @@
+{
+  "experiment": "r2_statistical_rigor",
+  "timestamp": "2026-08-12T21:57:09.383294",
+  "seeds": {
+    "global": 42,
+    "numpy": 42,
+    "tensorflow": 42,
+    "pytorch": 42,
+    "scikit": 42,
+    "multiple": [
+      0,
+      1,
+      2
+    ]
+  },
+  "r2": {
+    "n_bootstrap_samples": 5000,
+    "ci_method": "percentile",
+    "ci_alpha": 0.05,
+    "permutation_n": 10000,
+    "seed": 42,
+    "metrics": [
+      "r2",
+      "rmse",
+      "mae"
+    ],
+    "quantile_percentiles": [
+      10,
+      50,
+      90
+    ]
+  },
+  "r3": {
+    "sequence_lengths": [
+      4,
+      6,
+      8
+    ],
+    "default_sequence": 4,
+    "stride_strategy": "non_overlapping",
+    "models_to_test": [
+      "xgboost",
+      "mlp_stacking",
+      "timesnet",
+      "fedformer_lite",
+      "timemixer",
+      "ridge",
+      "elastic_net"
+    ],
+    "seed": 42
+  },
+  "r4": {
+    "dataset_name": "controlled_synthetic_india",
+    "n_regions": 32,
+    "n_years": 27,
+    "baseline_yield_mu": 1200,
+    "baseline_yield_sigma": 200,
+    "rainfall_mu": 600,
+    "rainfall_sigma": 150,
+    "rainfall_anomaly_sigma": 0.15,
+    "functional_form": "cubic_polynomial",
+    "poly_coefficients": {
+      "a0": 1.0,
+      "a1": 0.8,
+      "a2": 0.3,
+      "a3": -0.05
+    },
+    "noise_std": 0.1,
+    "train_test_split": 0.7,
+    "seed": 42,
+    "models_to_test": [
+      "xgboost",
+      "mlp_stacking",
+      "ridge",
+      "elastic_net",
+      "random_forest"
+    ]
+  },
+  "r5": {
+    "meta_learner_variants": {
+      "ridge": {
+        "alpha": 0.01
+      },
+      "elastic_net": {
+        "alpha": 1.0,
+        "l1_ratio": 0.5
+      },
+      "mlp": {
+        "hidden_layers": [
+          64,
+          32
+        ],
+        "activation": "relu",
+        "lr": 0.001,
+        "epochs": 50,
+        "batch_size": 32,
+        "early_stopping_patience": 5
+      }
+    },
+    "base_learners": [
+      "timesnet",
+      "fedformer_lite",
+      "timemixer"
+    ],
+    "track_learning_curves": true,
+    "seed": 42
+  },
+  "r6": {
+    "baselines": {
+      "mean": {},
+      "naive_last": {},
+      "ar1": {},
+      "ar4": {},
+      "arima_100": {},
+      "arima_100_exog": {}
+    },
+    "xgboost_ablations": {
+      "lags_only": {
+        "description": "Only lag features (yield_lag1, yield_lag2, etc.)"
+      },
+      "no_lags": {
+        "description": "All features except lags"
+      },
+      "all_features": {
+        "description": "Complete feature set (default)"
+      }
+    },
+    "stacking_ablations": {
+      "n_base_learners": [
+        1,
+        2,
+        3
+      ],
+      "selection_strategy": "sequential"
+    },
+    "seed": 42
+  },
+  "r7": {
+    "meta_feature_audit": {
+      "enabled": true,
+      "suspicious_keywords": [
+        "yield",
+        "target",
+        "anomaly",
+        "future",
+        "lead",
+        "next",
+        "harvest",
+        "label",
+        "ground_truth"
+      ],
+      "required_checks": [
+        "is_baseline_only",
+        "no_future_info",
+        "no_test_leakage",
+        "no_target_derived"
+      ]
+    },
+    "target_derived_audit": {
+      "enabled": true,
+      "common_targets": [
+        "yield_kg_ha",
+        "yield_t_ha",
+        "yield",
+        "anomaly",
+        "anomaly_pct"
+      ]
+    },
+    "output_format": "csv"
+  },
+  "r8": {
+    "groupby_column": "region",
+    "metrics": [
+      "r2",
+      "rmse",
+      "mae",
+      "bias_mean",
+      "mae_by_quantile"
+    ],
+    "geographic_analysis": {
+      "use_latitude": true,
+      "use_longitude": true,
+      "use_rainfall": true
+    },
+    "seed": 42
+  }
+}
