@@ -1,6 +1,0 @@
-feature,risk_level,reason,appears_in_real_data
-yield_kg_ha,LEAKAGE,Direct target variable,True
-yield_lag1,POTENTIAL_LEAKAGE,Target-derived lagged feature - check for lookahead bias,True
-yield_lag2,POTENTIAL_LEAKAGE,Target-derived lagged feature - check for lookahead bias,True
-rainfall_mm,SAFE,Independent feature,True
-temp_celsius,SAFE,Independent feature,True

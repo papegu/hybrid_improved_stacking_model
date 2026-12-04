@@ -421,7 +421,7 @@ def verify_no_data_leakage(dataset: TabSeqDataset, train_idx: np.ndarray, val_id
 
 # Since the user asked for the corrected code, I will output the full script.<｜end▁of▁thinking｜>Below is the **complete corrected script** with all modifications: non‑overlapping windows, temporal split per zone, zone‑grouped cross‑validation, adjusted R², and corrected t‑test. The blockchain code is unchanged but now clearly documented as optional.
 
-```python
+
 import argparse
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -1674,44 +1674,183 @@ def compute_student_t_test(a: List[float], b: List[float],
             'ci_low': ci_low, 'ci_high': ci_high, 'n': int(n), 'alpha': float(alpha)}
 
 
-def corrected_paired_ttest(y_true_mlp: np.ndarray, y_pred_mlp: np.ndarray,
-                           y_true_plr: np.ndarray, y_pred_plr: np.ndarray,
-                           zone_ids: List[str]) -> Dict:
-    """
-    Paired t-test with corrected degrees of freedom using number of zones.
-    """
-    # Align residuals per zone (simple average per zone if multiple years)
-    zones_unique = sorted(set(zone_ids))
-    residuals_mlp = []
-    residuals_plr = []
-    for z in zones_unique:
-        mask = [zid == z for zid in zone_ids]
-        if not any(mask):
-            continue
-        err_mlp = np.mean(np.abs(y_true_mlp[mask] - y_pred_mlp[mask]))
-        err_plr = np.mean(np.abs(y_true_plr[mask] - y_pred_plr[mask]))
-        residuals_mlp.append(err_mlp)
-        residuals_plr.append(err_plr)
 
-    # Paired difference
-    diff = np.array(residuals_mlp) - np.array(residuals_plr)
-    n_zones = len(diff)
-    if n_zones <= 1:
-        return {'t': np.nan, 'p': np.nan, 'df': 0, 'mean_diff': np.nan}
-    mean_diff = np.mean(diff)
-    sd_diff = np.std(diff, ddof=1)
-    se = sd_diff / np.sqrt(n_zones)
-    t_stat = mean_diff / se
-    df = n_zones - 2  # conservative: two models compared
-    p_val = 2 * (1 - stats.t.cdf(np.abs(t_stat), df))
-    return {
-        't_stat': t_stat,
-        'p_value': p_val,
-        'degrees_of_freedom': df,
-        'mean_difference': mean_diff,
-        'n_zones': n_zones,
-        'interpretation': 'MLP better' if mean_diff > 0 else 'PCA-LogReg better'
+def corrected_paired_ttest(
+    y_true,
+    y_pred_mlp,
+    y_pred_plr,
+    zone_ids
+):
+    """
+    Paired statistical comparison of MLP and PCA-LogReg
+    using per-zone Mean Absolute Error (MAE).
+
+    Each zone is treated as one statistical unit.
+    The test is a two-sided paired Student's t-test.
+
+    H0: Mean difference in per-zone MAE = 0
+    H1: Mean difference in per-zone MAE != 0
+
+    Difference = MAE_MLP - MAE_PCA_LogReg
+    Negative difference favors MLP.
+    Positive difference favors PCA-LogReg.
+    """
+
+    import numpy as np
+    from scipy import stats
+
+    y_true = np.asarray(y_true).reshape(-1)
+    y_pred_mlp = np.asarray(y_pred_mlp).reshape(-1)
+    y_pred_plr = np.asarray(y_pred_plr).reshape(-1)
+    zone_ids = np.asarray(zone_ids).reshape(-1)
+
+    # Verify that all arrays are aligned
+    lengths = {
+        len(y_true),
+        len(y_pred_mlp),
+        len(y_pred_plr),
+        len(zone_ids)
     }
+
+    if len(lengths) != 1:
+        raise ValueError(
+            "y_true, y_pred_mlp, y_pred_plr and zone_ids "
+            "must have exactly the same length."
+        )
+
+    if len(y_true) == 0:
+        raise ValueError("Empty arrays: statistical test cannot be performed.")
+
+    # Check finite values
+    valid = (
+        np.isfinite(y_true)
+        & np.isfinite(y_pred_mlp)
+        & np.isfinite(y_pred_plr)
+    )
+
+    y_true = y_true[valid]
+    y_pred_mlp = y_pred_mlp[valid]
+    y_pred_plr = y_pred_plr[valid]
+    zone_ids = zone_ids[valid]
+
+    if len(y_true) == 0:
+        raise ValueError("No valid observations remain after filtering.")
+
+    # Compute one MAE per zone for each model
+    zone_mae_mlp = []
+    zone_mae_plr = []
+    valid_zones = []
+
+    for zone in np.unique(zone_ids):
+
+        mask = zone_ids == zone
+
+        if np.sum(mask) == 0:
+            continue
+
+        mae_mlp = np.mean(
+            np.abs(y_true[mask] - y_pred_mlp[mask])
+        )
+
+        mae_plr = np.mean(
+            np.abs(y_true[mask] - y_pred_plr[mask])
+        )
+
+        zone_mae_mlp.append(mae_mlp)
+        zone_mae_plr.append(mae_plr)
+        valid_zones.append(zone)
+
+    zone_mae_mlp = np.asarray(zone_mae_mlp, dtype=float)
+    zone_mae_plr = np.asarray(zone_mae_plr, dtype=float)
+
+    n_zones = len(zone_mae_mlp)
+
+    if n_zones < 2:
+        raise ValueError(
+            "At least two zones are required for a paired t-test."
+        )
+
+    # Paired differences: negative values favor MLP
+    differences = zone_mae_mlp - zone_mae_plr
+
+    mean_diff = float(np.mean(differences))
+    std_diff = float(np.std(differences, ddof=1))
+    df = n_zones - 1
+
+    # Paired t-test
+    if np.allclose(differences, differences[0]):
+        if np.isclose(mean_diff, 0.0):
+            t_stat = 0.0
+            p_value = 1.0
+        else:
+            t_stat = np.sign(mean_diff) * np.inf
+            p_value = 0.0
+    else:
+        test_result = stats.ttest_rel(
+            zone_mae_mlp,
+            zone_mae_plr,
+            alternative="two-sided"
+        )
+        t_stat = float(test_result.statistic)
+        p_value = float(test_result.pvalue)
+
+    # 95% confidence interval for the mean paired difference
+    standard_error = std_diff / np.sqrt(n_zones)
+
+    if std_diff == 0:
+        ci_lower = mean_diff
+        ci_upper = mean_diff
+    else:
+        critical_t = stats.t.ppf(0.975, df)
+        margin = critical_t * standard_error
+        ci_lower = mean_diff - margin
+        ci_upper = mean_diff + margin
+
+    # Cohen's dz effect size
+    if std_diff == 0:
+        cohens_dz = (
+            float(np.sign(mean_diff) * np.inf)
+            if mean_diff != 0 else 0.0
+        )
+    else:
+        cohens_dz = mean_diff / std_diff
+
+    # Interpretation
+    alpha = 0.05
+
+    if p_value < alpha:
+        if mean_diff < 0:
+            interpretation = (
+                "MLP has significantly lower MAE than PCA-LogReg."
+            )
+        else:
+            interpretation = (
+                "PCA-LogReg has significantly lower MAE than MLP."
+            )
+    else:
+        interpretation = (
+            "No statistically significant difference in MAE "
+            "between MLP and PCA-LogReg."
+        )
+
+    return {
+        "n_zones": n_zones,
+        "df": df,
+        "mean_mae_mlp": float(np.mean(zone_mae_mlp)),
+        "mean_mae_plr": float(np.mean(zone_mae_plr)),
+        "mean_diff": mean_diff,
+        "std_diff": std_diff,
+        "t_stat": float(t_stat),
+        "p_value": float(p_value),
+        "ci_95_lower": float(ci_lower),
+        "ci_95_upper": float(ci_upper),
+        "cohens_dz": float(cohens_dz),
+        "alpha": alpha,
+        "significant": bool(p_value < alpha),
+        "interpretation": interpretation,
+        "zone_ids": [str(z) for z in valid_zones]
+    }
+
 
 
 # ═══════════════════════════════════════════════════════════════════════════════

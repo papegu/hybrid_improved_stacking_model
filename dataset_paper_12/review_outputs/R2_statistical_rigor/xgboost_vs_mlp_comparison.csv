@@ -1,2 +1,0 @@
-model_a,model_b,metric,xgb_r2,mlp_r2,difference_r2,xgb_rmse,mlp_rmse,difference_rmse_magnitude,note
-XGBoost_default,MLP_Stacking_Tuned,r2,0.8210642337799072,0.4746766090393066,0.34638762474060064,0.1996720989986351,0.3421229088147567,0.1424508098161216,"IMPORTANT: This is comparison of reported aggregate metrics, not per-observation paired predictions. Real per-observation comparison would require raw predictions from pipeline."

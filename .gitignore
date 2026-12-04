@@ -6,3 +6,9 @@ outputs/
 processed/
 synthetic/
 raw/
+*.csv
+*.xls
+*.xlsx
+*.xlsm
+*.xlsb
+*.ods
